@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# career-ops (osobny checkout z danymi osobowymi)
+/career-ops/
