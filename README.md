@@ -2,7 +2,17 @@
 
 Rozszerzenia do [career-ops](https://github.com/career-ops-hq/career-ops) pod polski rynek IT.
 
-## Włączenie scrapera
+## Ekran startowy dla nowego użytkownika
+
+```sh
+npx @santifer/career-ops@1.40.0 init
+node ext/onboarding/server.mjs           # http://127.0.0.1:3777
+```
+
+Formularz i pliki (CV, LinkedIn, dyplomy, referencje, własny `resume.tex`) tworzą profil, filtry i listę firm.
+Istniejącego profilu nie nadpisuje.
+
+## Włączenie scrapera ręcznie
 
 ```sh
 npx @santifer/career-ops@1.40.0 init     # tworzy ./career-ops (poza gitem)
@@ -35,5 +45,5 @@ JustJoin i NoFluffJobs są czytane przez `/api/`, które blokują w `robots.txt`
 ## Testy
 
 ```sh
-node --test ext/providers/*.test.mjs ext/cv/*.test.mjs ext/careers/*.test.mjs ext/companies/*.test.mjs scripts/*.test.mjs
+node --test ext/providers/*.test.mjs ext/cv/*.test.mjs ext/careers/*.test.mjs ext/companies/*.test.mjs ext/onboarding/*.test.mjs scripts/*.test.mjs
 ```
