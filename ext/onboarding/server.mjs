@@ -17,6 +17,12 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CORE = resolve(HERE, '../../career-ops');
 const MAX_UPLOAD = 10 * 1024 * 1024;
 const MAX_JSON = 300_000;
+const FONTS = new Map([
+  ['space-grotesk-latin.woff2', 'space-grotesk-latin.woff2'],
+  ['space-grotesk-latin-ext.woff2', 'space-grotesk-latin-ext.woff2'],
+  ['dm-sans-latin.woff2', 'dm-sans-latin.woff2'],
+  ['dm-sans-latin-ext.woff2', 'dm-sans-latin-ext.woff2'],
+]);
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -124,7 +130,7 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
         'cache-control': 'no-store',
         'x-content-type-options': 'nosniff',
         'referrer-policy': 'no-referrer',
-        'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'",
+        'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'",
       });
       res.end(body);
     };
@@ -135,6 +141,8 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
       if (!hosts.includes(req.headers.host)) throw new HttpError(403, 'Niedozwolony host');
       const url = new URL(req.url, `http://${req.headers.host}`);
       if (req.method === 'GET' && url.pathname === '/') return reply(200, 'text/html; charset=utf-8', page);
+      const font = req.method === 'GET' && url.pathname.startsWith('/fonts/') && FONTS.get(url.pathname.slice('/fonts/'.length));
+      if (font) return reply(200, 'font/woff2', readFileSync(join(HERE, 'fonts', font)));
       if (req.method !== 'POST') throw new HttpError(404, 'Nie znaleziono');
 
       const origin = req.headers.origin;
