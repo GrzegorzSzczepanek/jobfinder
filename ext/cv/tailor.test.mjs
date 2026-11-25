@@ -77,3 +77,9 @@ test('an added project needs name, an https url without TeX characters, and bull
     assert.throws(() => applyTailoring(tex, { projects: [{ ...ok, ...bad }] }), /project/i, JSON.stringify(bad));
   }
 });
+
+test('a skill value spanning several lines is replaced whole', () => {
+  const multi = tex.replace('Python, SQL\\\\', 'Python,\nSQL,\nLua\\\\');
+  const out = applyTailoring(multi, { skills: { Programming: 'Go', Tools: 'Make' } });
+  has(out, '\\textbf{Programming:}\nGo\\\\\n\\textbf{Tools:}\nMake\n\n%----------PROJECTS');
+});

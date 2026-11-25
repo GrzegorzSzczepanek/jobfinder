@@ -60,3 +60,12 @@ test('refuses unsafe start URLs', async () => {
 test('an unreachable homepage is an error', async () => {
   await assert.rejects(findJobs('https://down.pl/', site({})), /404/);
 });
+
+test('a www start host may lead to sibling subdomains of the same site', async () => {
+  const net = site({ 'https://www.acme.pl/': '<a href="https://career.acme.pl/">Kariera</a>', 'https://career.acme.pl/': ld(job('Dev')) });
+  assert.equal((await findJobs('https://www.acme.pl/', net)).jobs.length, 1);
+});
+
+test('a trailing dot does not bypass the localhost refusal', async () => {
+  await assert.rejects(findJobs('http://localhost./', site({})), /unsafe/i);
+});

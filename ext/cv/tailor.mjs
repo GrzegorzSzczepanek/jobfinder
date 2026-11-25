@@ -76,25 +76,13 @@ function replaceSkillEntry(body, key, value) {
   const marker = '\\textbf{' + key + ':}';
   const idx = body.indexOf(marker);
   if (idx === -1) return null;
-  const after = idx + marker.length;
-  const newline = body.indexOf('\n', after);
-  const lineEnd = newline === -1 ? body.length : newline;
-  const rest = body.slice(after, lineEnd);
-
-  if (rest.trim() !== '') {
-    const leading = (rest.match(/^[ \t]*/) || [''])[0];
-    const brk = /\\\\$/.test(rest.replace(/\s+$/, '')) ? '\\\\' : '';
-    return body.slice(0, after) + leading + escapeTex(value) + brk + body.slice(lineEnd);
-  }
-
-  const nextStart = lineEnd + 1;
-  if (nextStart > body.length) return body;
-  const nextNl = body.indexOf('\n', nextStart);
-  const nextEnd = nextNl === -1 ? body.length : nextNl;
-  const nextLine = body.slice(nextStart, nextEnd);
-  const leading = (nextLine.match(/^[ \t]*/) || [''])[0];
-  const brk = /\\\\$/.test(nextLine.replace(/\s+$/, '')) ? '\\\\' : '';
-  return body.slice(0, nextStart) + leading + escapeTex(value) + brk + body.slice(nextEnd);
+  let start = idx + marker.length;
+  start += /^\s*/.exec(body.slice(start))[0].length;
+  // The value ends at its line break, the next category, a blank line or a comment.
+  const stop = /\\\\|\\textbf\{|\n[ \t]*\n|\n[ \t]*%/.exec(body.slice(start));
+  let end = stop ? start + stop.index : body.length;
+  end = start + body.slice(start, end).trimEnd().length;
+  return body.slice(0, start) + escapeTex(value) + body.slice(end);
 }
 
 function applySkills(source, skills) {

@@ -47,7 +47,7 @@ function assertSafeStart(raw) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
     throw new Error('unsafe start URL');
   }
-  const host = url.hostname.toLowerCase();
+  const host = url.hostname.toLowerCase().replace(/\.+$/, '');
   if (
     host === 'localhost'
     || host.endsWith('.local')
@@ -195,7 +195,7 @@ function collectJobs(pageUrl, html, seen, jobs) {
 
 export async function findJobs(siteUrl, { fetchText }) {
   const start = assertSafeStart(siteUrl);
-  const baseHost = start.hostname.toLowerCase();
+  const baseHost = start.hostname.toLowerCase().replace(/^www\./, '');
   const startHref = start.href;
 
   const careersUrls = [];
@@ -281,7 +281,7 @@ async function readCappedBody(res) {
 
 async function cliFetchText(startUrl) {
   const origin = new URL(startUrl);
-  const baseHost = origin.hostname.toLowerCase();
+  const baseHost = origin.hostname.toLowerCase().replace(/^www\./, '');
   let current = origin.href;
 
   for (let attempt = 0; attempt < 5; attempt++) {
