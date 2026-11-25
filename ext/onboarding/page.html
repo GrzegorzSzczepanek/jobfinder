@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierwsze uruchomienie — wyszukiwarka ofert</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f5f2;
+    --surface: #ffffff;
+    --surface-alt: #eceee9;
+    --text: #1b1d1a;
+    --muted: #5b6058;
+    --border: #d5d8d0;
+    --accent: #1f6f4a;
+    --accent-hover: #175739;
+    --on-accent: #ffffff;
+    --error-bg: #fbeceb;
+    --error-border: #c0392f;
+    --error-text: #8f1f18;
+    --ok-bg: #eaf4ee;
+    --ok-border: #3f8a63;
+    --focus: #2f7d57;
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141614;
+      --surface: #1d201d;
+      --surface-alt: #262a25;
+      --text: #e9ece6;
+      --muted: #a5aa9f;
+      --border: #373c35;
+      --accent: #7ed3a3;
+      --accent-hover: #9adfb8;
+      --on-accent: #0d1511;
+      --error-bg: #34211f;
+      --error-border: #e07a70;
+      --error-text: #ffb3ab;
+      --ok-bg: #1b2a21;
+      --ok-border: #4f9c73;
+      --focus: #8fdab2;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  header, main, footer {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  header { padding-top: 28px; }
+  footer { padding-bottom: 40px; }
+
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.2rem; margin: 0 0 4px; }
+  h3 { font-size: 1rem; margin: 18px 0 6px; }
+
+  .lede { margin: 0; color: var(--muted); }
+  .privacy {
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+  }
+
+  form { margin-top: 8px; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 18px 0;
+  }
+
+  .panel:focus-within { border-color: var(--focus); }
+
+  .step {
+    margin: 0 0 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .panel-intro { margin: 6px 0 16px; color: var(--muted); font-size: 0.95rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px 18px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field-wide { grid-column: 1 / -1; }
+
+  label, legend { font-weight: 600; font-size: 0.95rem; }
+
+  .hint { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  input[type="file"],
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-height: 44px;
+  }
+
+  textarea { min-height: 108px; resize: vertical; }
+
+  input[type="file"] { padding: 8px 10px; background: var(--surface); }
+  input[type="file"]::file-selector-button {
+    font: inherit;
+    font-size: 0.9rem;
+    margin-right: 10px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-alt);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--accent);
+    flex: none;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  fieldset + fieldset { margin-top: 16px; }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 400;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 8px;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 650;
+    font-size: 1rem;
+    padding: 12px 22px;
+    min-height: 46px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); }
+
+  .message { margin: 14px 0 0; padding: 12px 14px; border-radius: 8px; border: 1px solid transparent; }
+  .message:empty { display: none; }
+  .message-error { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+  .result {
+    margin: 20px 0;
+    padding: 18px 20px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    border-radius: var(--radius);
+  }
+  .result[hidden] { display: none; }
+  .result h2 { margin-bottom: 2px; }
+  .result ul { margin: 4px 0 0; padding-left: 22px; }
+  .result li { overflow-wrap: anywhere; }
+  .result .hint { margin-top: 2px; }
+
+  .footer-note { margin: 18px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+  @media (max-width: 420px) {
+    .panel { padding: 16px; }
+    h1 { font-size: 1.45rem; }
+    .actions button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pierwsze uruchomienie</h1>
+  <p class="lede">Kilka pytań o Ciebie i Twoje poszukiwania. Zajmie to chwilę, a potem narzędzie samo znajdzie oferty.</p>
+  <p class="privacy">Wszystkie dane pozostają na tym komputerze — nigdzie ich nie wysyłamy.</p>
+</header>
+
+<main>
+  <form id="setup-form" novalidate>
+    <section class="panel" aria-labelledby="step-about">
+      <p class="step">Krok 1 z 3</p>
+      <h2 id="step-about">O Tobie</h2>
+      <p class="panel-intro">Podstawowe informacje, które trafią do Twojego profilu.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="full_name">Imię i nazwisko</label>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefon <span class="hint">(opcjonalnie)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="city">Miasto</label>
+          <input id="city" name="city" type="text" autocomplete="address-level2" required>
+        </div>
+
+        <div class="field">
+          <label for="country">Kraj</label>
+          <input id="country" name="country" type="text" autocomplete="country-name" value="Poland" required>
+        </div>
+
+        <div class="field">
+          <label for="years_of_experience">Lata doświadczenia <span class="hint">(opcjonalnie)</span></label>
+          <input id="years_of_experience" name="years_of_experience" type="number" min="0" step="0.5" inputmode="decimal" placeholder="np. 3">
+        </div>
+
+        <div class="field">
+          <label for="linkedin">LinkedIn <span class="hint">(opcjonalnie)</span></label>
+          <input id="linkedin" name="linkedin" type="text" autocomplete="url" placeholder="linkedin.com/in/...">
+        </div>
+
+        <div class="field">
+          <label for="github">GitHub <span class="hint">(opcjonalnie)</span></label>
+          <input id="github" name="github" type="text" placeholder="github.com/...">
+        </div>
+
+        <div class="field field-wide">
+          <label for="about">O Tobie w kilku zdaniach <span class="hint">(opcjonalnie)</span></label>
+          <textarea id="about" name="about" rows="4" maxlength="5000" aria-describedby="about-hint"></textarea>
+          <p id="about-hint" class="hint">Czym się zajmujesz, co lubisz robić, dokąd zmierzasz — maksymalnie 5000 znaków.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="step-search">
+      <p class="step">Krok 2 z 3</p>
+      <h2 id="step-search">Czego szukasz</h2>
+      <p class="panel-intro">Im dokładniej to opiszesz, tym trafniejsze będą oferty.</p>
+
+      <div class="grid">
+        <div class="field field-wide">
+          <label for="roles">Stanowiska <span class="hint">(jedno na linię)</span></label>
+          <textarea id="roles" name="roles" rows="4" required aria-describedby="roles-hint" placeholder="Python Developer&#10;AI Engineer"></textarea>
+          <p id="roles-hint" class="hint">Np. „Python Developer” w jednej linii, „AI Engineer” w kolejnej.</p>
+        </div>
+
+        <div class="field field-wide">
+          <fieldset>
+            <legend>Poziom stanowiska</legend>
+            <div class="choices">
+              <label class="choice" for="level-intern"><input id="level-intern" type="checkbox" name="levels" value="intern"> Praktykant / Intern</label>
+              <label class="choice" for="level-junior"><input id="level-junior" type="checkbox" name="levels" value="junior" checked> Junior</label>
+              <label class="choice" for="level-mid"><input id="level-mid" type="checkbox" name="levels" value="mid" checked> Mid</label>
+              <label class="choice" for="level-senior"><input id="level-senior" type="checkbox" name="levels" value="senior"> Senior</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label for="keywords">Słowa kluczowe <span class="hint">(opcjonalnie)</span></label>
+          <input id="keywords" name="keywords" type="text" placeholder="Python, LLM, data">
+        </div>
+
+        <div class="field">
+          <label for="excluded">Do pominięcia <span class="hint">(opcjonalnie)</span></label>
+          <input id="excluded" name="excluded" type="text" placeholder="PHP, sprzedaż">
+        </div>
+
+        <div class="field">
+          <label for="cities">Miasta <span class="hint">(oddziel przecinkami)</span></label>
+          <input id="cities" name="cities" type="text" value="Wrocław" placeholder="Wrocław, Kraków">
+        </div>
+
+        <div class="field">
+          <label for="salary">Oczekiwania finansowe <span class="hint">(opcjonalnie)</span></label>
+          <input id="salary" name="salary" type="text" placeholder="np. 12 000–16 000 PLN">
+        </div>
+
+        <div class="field field-wide">
+          <label class="choice" for="remote"><input id="remote" type="checkbox" name="remote" value="1" checked> Oferty zdalne też mnie interesują</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="step-files">
+      <p class="step">Krok 3 z 3</p>
+      <h2 id="step-files">Pliki</h2>
+      <p class="panel-intro">Dodaj dokumenty, które pomogą dopasować aplikacje. Wszystko zostaje na tym komputerze.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="files-cv">CV <span class="hint">(PDF, DOCX, MD, TXT)</span></label>
+          <input id="files-cv" name="files_cv" type="file" data-kind="cv" multiple accept=".pdf,.doc,.docx,.md,.txt">
+        </div>
+
+        <div class="field">
+          <label for="files-linkedin">Profil LinkedIn <span class="hint">(eksport lub PDF)</span></label>
+          <input id="files-linkedin" name="files_linkedin" type="file" data-kind="linkedin" multiple accept=".pdf,.doc,.docx,.md,.txt">
+        </div>
+
+        <div class="field">
+          <label for="files-diplomas">Dyplomy i certyfikaty <span class="hint">(opcjonalnie)</span></label>
+          <input id="files-diplomas" name="files_diplomas" type="file" data-kind="diplomas" multiple accept=".pdf,.doc,.docx,.md,.txt">
+        </div>
+
+        <div class="field">
+          <label for="files-references">Referencje <span class="hint">(opcjonalnie)</span></label>
+          <input id="files-references" name="files_references" type="file" data-kind="references" multiple accept=".pdf,.doc,.docx,.md,.txt">
+        </div>
+
+        <div class="field field-wide">
+          <label for="files-latex">Szablon LaTeX <span class="hint">(jeden plik .tex, opcjonalnie)</span></label>
+          <input id="files-latex" name="files_latex" type="file" data-kind="latex" accept=".tex">
+        </div>
+
+        <div class="field field-wide">
+          <label for="cv_text">Treść CV w Markdown <span class="hint">(opcjonalnie)</span></label>
+          <textarea id="cv_text" name="cv_text" rows="6" aria-describedby="cv-text-hint" placeholder="# Jan Kowalski&#10;&#10;## Doświadczenie&#10;..."></textarea>
+          <p id="cv-text-hint" class="hint">Ten tekst zostanie zapisany jako cv.md tylko wtedy, gdy taki plik jeszcze nie istnieje. Jeśli wgrywasz CV w PDF, możesz to pole pominąć.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="submit-button" class="btn-primary" type="submit">Zapisz i ustaw</button>
+      <button id="scan-button" class="btn-secondary" type="button" disabled>Szukaj ofert</button>
+    </div>
+
+    <p id="form-error" class="message message-error" role="alert" aria-live="assertive" tabindex="-1"></p>
+    <p id="form-status" class="message" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden aria-labelledby="result-title" tabindex="-1">
+      <h2 id="result-title">Gotowe</h2>
+      <p class="hint">Możesz już szukać ofert.</p>
+    </section>
+  </form>
+</main>
+
+<footer>
+  <p class="footer-note">Wszystkie dane pozostają na tym komputerze. Niczego nie wysyłamy na zewnętrzne serwery.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOKEN = '__CSRF_TOKEN__';
+  var UPLOAD_URL = "/api/upload";
+  var SETUP_URL = "/api/setup";
+  var SCAN_URL = "/api/scan";
+  var CSRF_HEADER = "x-csrf-token";
+
+  var form = document.getElementById("setup-form");
+  var submitButton = document.getElementById("submit-button");
+  var scanButton = document.getElementById("scan-button");
+  var errorBox = document.getElementById("form-error");
+  var statusBox = document.getElementById("form-status");
+  var resultBox = document.getElementById("result");
+
+  function clearMessages() {
+    errorBox.textContent = "";
+    statusBox.textContent = "";
+  }
+
+  function showError(message) {
+    errorBox.textContent = String(message || "Nie udało się zapisać. Spróbuj ponownie.");
+    errorBox.focus();
+  }
+
+  function showStatus(message) {
+    statusBox.textContent = String(message || "");
+  }
+
+  async function request(url, options) {
+    var response = await fetch(url, options);
+    var body = {};
+    try {
+      body = await response.json();
+    } catch (err) {
+      body = {};
+    }
+    if (!response.ok || (body && body.error)) {
+      throw new Error((body && body.error) || "Serwer zwrócił błąd " + response.status + ".");
+    }
+    return body || {};
+  }
+
+  function fieldValue(name) {
+    var el = form.elements.namedItem(name);
+    if (!el) return "";
+    return String(el.value).trim();
+  }
+
+  function selectedLevels() {
+    var boxes = form.querySelectorAll('input[name="levels"]:checked');
+    var levels = [];
+    for (var i = 0; i < boxes.length; i += 1) {
+      levels.push(boxes[i].value);
+    }
+    return levels;
+  }
+
+  function collect() {
+    return {
+      full_name: fieldValue("full_name"),
+      email: fieldValue("email"),
+      phone: fieldValue("phone"),
+      city: fieldValue("city"),
+      country: fieldValue("country"),
+      linkedin: fieldValue("linkedin"),
+      github: fieldValue("github"),
+      years_of_experience: fieldValue("years_of_experience"),
+      roles: fieldValue("roles"),
+      keywords: fieldValue("keywords"),
+      excluded: fieldValue("excluded"),
+      cities: fieldValue("cities"),
+      levels: selectedLevels(),
+      remote: document.getElementById("remote").checked,
+      salary: fieldValue("salary"),
+      about: fieldValue("about"),
+      cv_text: fieldValue("cv_text")
+    };
+  }
+
+  async function uploadFiles() {
+    var inputs = form.querySelectorAll('input[type="file"][data-kind]');
+    for (var i = 0; i < inputs.length; i += 1) {
+      var input = inputs[i];
+      var kind = input.getAttribute("data-kind");
+      var files = input.files;
+      for (var j = 0; j < files.length; j += 1) {
+        var file = files[j];
+        showStatus("Wysyłam plik: " + file.name);
+        var headers = {};
+        headers[CSRF_HEADER] = TOKEN;
+        headers["content-type"] = "application/octet-stream";
+        await request(UPLOAD_URL + "?kind=" + encodeURIComponent(kind) + "&name=" + encodeURIComponent(file.name), {
+          method: "POST",
+          headers: headers,
+          body: file
+        });
+      }
+    }
+  }
+
+  function appendList(container, headingText, items) {
+    if (!Array.isArray(items) || items.length === 0) return;
+    var heading = document.createElement("h3");
+    heading.textContent = headingText;
+    container.appendChild(heading);
+    var list = document.createElement("ul");
+    for (var i = 0; i < items.length; i += 1) {
+      var item = document.createElement("li");
+      item.textContent = String(items[i]);
+      list.appendChild(item);
+    }
+    container.appendChild(list);
+  }
+
+  function showResult(result) {
+    while (resultBox.lastChild) resultBox.removeChild(resultBox.lastChild);
+    var heading = document.createElement("h2");
+    heading.textContent = "Gotowe";
+    resultBox.appendChild(heading);
+    var intro = document.createElement("p");
+    intro.className = "hint";
+    intro.textContent = "Ustawienia zapisane. Możesz już szukać ofert.";
+    resultBox.appendChild(intro);
+    appendList(resultBox, "Zapisane pliki", result.written);
+    appendList(resultBox, "Zachowane pliki", result.kept);
+    appendList(resultBox, "Uwagi", result.notes);
+    resultBox.hidden = false;
+    resultBox.focus();
+    scanButton.disabled = false;
+  }
+
+  function setWorking(working) {
+    submitButton.disabled = working;
+    submitButton.textContent = working ? "Zapisywanie…" : "Zapisz i ustaw";
+    if (working) {
+      form.setAttribute("aria-busy", "true");
+    } else {
+      form.removeAttribute("aria-busy");
+    }
+  }
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    clearMessages();
+    setWorking(true);
+    try {
+      await uploadFiles();
+      showStatus("Zapisuję ustawienia…");
+      var result = await request(SETUP_URL, {
+        method: "POST",
+        headers: (function () {
+          var headers = {};
+          headers[CSRF_HEADER] = TOKEN;
+          headers["content-type"] = "application/json";
+          return headers;
+        })(),
+        body: JSON.stringify(collect())
+      });
+      showStatus("");
+      showResult(result);
+    } catch (err) {
+      showStatus("");
+      showError(err && err.message ? err.message : "Wystąpił nieznany błąd.");
+    } finally {
+      setWorking(false);
+    }
+  }
+
+  async function onScan() {
+    clearMessages();
+    scanButton.disabled = true;
+    showStatus("Szukam ofert…");
+    try {
+      var headers = {};
+      headers[CSRF_HEADER] = TOKEN;
+      var result = await request(SCAN_URL, { method: "POST", headers: headers });
+      showStatus(result.message || "Skanowanie uruchomione.");
+    } catch (err) {
+      showStatus("");
+      showError(err && err.message ? err.message : "Nie udało się uruchomić szukania.");
+    } finally {
+      scanButton.disabled = false;
+    }
+  }
+
+  form.addEventListener("submit", onSubmit);
+  scanButton.addEventListener("click", onScan);
+})();
+</script>
+</body>
+</html>
