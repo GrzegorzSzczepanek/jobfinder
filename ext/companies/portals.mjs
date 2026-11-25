@@ -173,11 +173,11 @@ export function boardFromAts(vendor, url) {
 
     case 'erecruiter': {
       const subdomain = boardSubdomain(hostname, 'erecruiter.pl');
-      if (!subdomain || parsed.pathname.toLowerCase() !== '/offer.aspx') {
+      if (subdomain !== 'skk' || !['/offer.aspx', '/code.ashx'].includes(parsed.pathname.toLowerCase())) {
         return null;
       }
       const cfg = parsed.searchParams.get('cfg');
-      if (!cfg || !/^[a-z0-9]+$/i.test(cfg)) {
+      if (!cfg || !/^[0-9a-f]{32}$/i.test(cfg)) {
         return null;
       }
       return `https://${subdomain}.erecruiter.pl/Code.ashx?cfg=${cfg.toLowerCase()}`;

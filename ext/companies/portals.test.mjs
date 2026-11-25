@@ -76,3 +76,8 @@ test('the shipped board list merges cleanly', () => {
   assert.ok(boards.length > 100);
   assert.ok(mergeBoards(base, boards).added > 100);
 });
+
+test('the eRecruiter widget script link is a board too', () => {
+  const cfg = '4fb5970042de4ddbac15fcc5518bae46';
+  assert.equal(boardFromAts('erecruiter', `https://skk.erecruiter.pl/Code.ashx?cfg=${cfg}`), `https://skk.erecruiter.pl/Code.ashx?cfg=${cfg}`);
+});

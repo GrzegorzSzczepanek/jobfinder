@@ -18,12 +18,12 @@ function detect(entry) {
   return url ? { url } : null;
 }
 
-function vacancyUrl(value) {
+function vacancyUrl(value, hostname) {
   if (typeof value !== 'string') return null;
   try {
     const parsed = new URL(value);
     if (parsed.protocol !== 'https:') return null;
-    if (!parsed.hostname.endsWith(`.${DOMAIN}`)) return null;
+    if (parsed.hostname !== hostname) return null;
     return value;
   } catch {
     return null;
@@ -37,17 +37,17 @@ function location(value) {
 }
 
 async function fetch(entry, ctx) {
-  const url = tenantUrl(entry);
-  if (!url) throw new Error('peopleforce: untrusted URL');
+  const feed = tenantUrl(entry);
+  if (!feed) throw new Error('peopleforce: untrusted URL');
 
-  const response = await ctx.fetchJson(url, { redirect: 'error' });
+  const response = await ctx.fetchJson(feed, { redirect: 'error' });
   if (!Array.isArray(response)) throw new Error('peopleforce: expected an array response');
 
   const jobs = [];
   for (const item of response) {
     if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
     if (typeof item.title !== 'string' || !item.title) continue;
-    const url = vacancyUrl(item.vacancy_url);
+    const url = vacancyUrl(item.vacancy_url, new URL(feed).hostname);
     if (!url) continue;
 
     const job = {

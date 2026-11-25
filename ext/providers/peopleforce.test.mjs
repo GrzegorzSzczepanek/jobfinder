@@ -27,8 +27,10 @@ test('rejects an untrusted host and a non-array response', async () => {
 });
 
 test('maps the real response', async () => {
+  // The fixture holds two tenants; only the entry's own postings count.
+  const own = fixture.filter((j) => j.vacancy_url.startsWith('https://univio.peopleforce.io/'));
   const jobs = await run(fixture);
-  assert.equal(jobs.length, fixture.length);
+  assert.equal(jobs.length, own.length);
   assert.deepEqual(jobs[0], { title: fixture[0].title, url: fixture[0].vacancy_url, company: 'Univio', location: '', postedAt: fixture[0].created_at });
 });
 
@@ -38,4 +40,8 @@ test('location accepts a string or a named object; bad entries and foreign urls 
     { ...ok, location: 'Wrocław' }, { ...ok, location: { id: 1, name: 'Remote' } }, { ...ok, location: 42, created_at: 'x' }]);
   assert.deepEqual(jobs.map((j) => j.location), ['Wrocław', 'Remote', '']);
   assert.ok(!('postedAt' in jobs[2]));
+});
+
+test('another tenant\'s url is not accepted', async () => {
+  assert.deepEqual(await run([{ title: 'A', vacancy_url: 'https://other.peopleforce.io/careers/v/1' }]), []);
 });
