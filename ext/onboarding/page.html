@@ -185,14 +185,23 @@
 
   header, main, footer {
     width: 100%;
-    max-width: 880px;
+    max-width: 760px;
     margin: 0 auto;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
   }
 
-  header { padding-top: 28px; }
-  footer { padding-bottom: 40px; }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-top: var(--space-5);
+  }
+
+  .hero { min-width: 0; }
+
+  footer { padding-bottom: var(--space-6); }
 
   h1, h2, h3, .step { font-family: var(--font-display); }
 
@@ -200,49 +209,46 @@
     font-size: var(--text-3xl);
     line-height: 1.15;
     letter-spacing: -0.02em;
-    margin: 0 0 8px;
+    margin: 0 0 var(--space-2);
   }
-  h2 { font-size: var(--text-xl); line-height: 1.3; margin: 0 0 4px; }
-  h3 { font-size: var(--text-base); line-height: 1.4; margin: 18px 0 6px; }
+  h2 { font-size: var(--text-xl); line-height: 1.3; margin: 0 0 var(--space-1); }
+  h3 { font-size: var(--text-base); line-height: 1.4; margin: var(--space-4) 0 var(--space-2); }
 
-  .lede { margin: 0; color: var(--muted); }
+  .lede { margin: 0; max-width: 65ch; color: var(--text-muted); }
   .privacy {
-    margin: 14px 0 0;
-    padding: 10px 14px;
-    background: var(--surface-alt);
-    border-radius: var(--radius-card);
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-control);
     font-size: var(--text-sm);
   }
 
-  form { margin-top: 8px; }
+  form { margin-top: var(--space-4); }
 
   .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    padding: 20px;
-    margin: 18px 0;
+    background: var(--surface-sunken);
+    padding: var(--space-4);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
   }
 
-  .panel:focus-within { border-color: var(--focus); }
-
   .step {
-    margin: 0 0 2px;
+    margin: 0 0 var(--space-1);
     font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
-  .panel-intro { margin: 6px 0 16px; color: var(--muted); font-size: var(--text-base); }
+  .panel-intro { margin: 0 0 var(--space-3); max-width: 65ch; color: var(--text-muted); font-size: var(--text-base); }
 
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px 18px;
+    gap: var(--space-3) var(--space-4);
   }
 
-  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field { display: flex; flex-direction: column; gap: var(--space-2); }
   .field-wide { grid-column: 1 / -1; }
 
   label, legend {
@@ -252,7 +258,7 @@
     color: var(--text-muted);
   }
 
-  .hint { margin: 0; color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
+  .hint { margin: 0; max-width: 65ch; color: var(--text-muted); font-size: var(--text-sm); font-weight: 400; }
 
   input[type="text"],
   input[type="email"],
@@ -262,7 +268,7 @@
   input[type="file"],
   textarea {
     width: 100%;
-    padding: 10px 12px;
+    padding: var(--space-2) var(--space-3);
     font-family: inherit;
     font-size: var(--text-base);
     line-height: 1.4;
@@ -277,12 +283,12 @@
 
   input[type="number"] { font-variant-numeric: tabular-nums; }
 
-  input[type="file"] { padding: 8px 10px; background: var(--surface); }
+  input[type="file"] { padding: var(--space-2) var(--space-3); background: var(--surface); }
   input[type="file"]::file-selector-button {
     font-family: inherit;
     font-size: var(--text-sm);
-    margin-right: 10px;
-    padding: 7px 12px;
+    margin-right: var(--space-2);
+    padding: var(--space-1) var(--space-3);
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
     background: var(--surface-alt);
@@ -312,14 +318,14 @@
     min-width: 0;
   }
 
-  fieldset + fieldset { margin-top: 16px; }
+  fieldset + fieldset { margin-top: var(--space-4); }
 
-  .choices { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+  .choices { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
 
   .choice {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: var(--space-2);
     font-weight: 400;
     min-height: 44px;
     cursor: pointer;
@@ -329,8 +335,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin: 22px 0 8px;
+    gap: var(--space-3);
+    margin: var(--space-5) 0 var(--space-2);
   }
 
   button {
@@ -338,8 +344,8 @@
     font-weight: 650;
     font-size: var(--text-base);
     line-height: 1.2;
-    padding: 12px 22px;
-    min-height: 46px;
+    padding: var(--space-3) var(--space-5);
+    min-height: 44px;
     border-radius: var(--radius-control);
     border: 1px solid transparent;
     cursor: pointer;
@@ -357,27 +363,34 @@
   }
   .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); }
 
-  .message { margin: 14px 0 0; padding: 12px 14px; border-radius: var(--radius-control); border: 1px solid transparent; }
+  .message { margin: var(--space-3) 0 0; padding: var(--space-3); border-radius: var(--radius-control); border: 1px solid transparent; }
   .message:empty { display: none; }
   .message-error { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
 
   .result {
-    margin: 20px 0;
-    padding: 18px 20px;
+    margin: var(--space-4) 0;
+    padding: var(--space-4);
     background: var(--ok-bg);
-    border: 1px solid var(--ok-border);
     border-radius: var(--radius-card);
   }
   .result[hidden] { display: none; }
-  .result h2 { margin-bottom: 2px; }
-  .result ul { margin: 4px 0 0; padding-left: 22px; }
+  .result h2 { margin-bottom: var(--space-1); }
+  .result ul { margin: var(--space-1) 0 0; padding-left: var(--space-4); }
   .result li { overflow-wrap: anywhere; }
-  .result .hint { margin-top: 2px; }
+  .result .hint { margin-top: var(--space-1); }
 
-  .footer-note { margin: 18px 0 0; color: var(--muted); font-size: var(--text-sm); }
+  .footer-note { margin: var(--space-3) 0 0; max-width: 65ch; color: var(--text-muted); font-size: var(--text-sm); }
+
+  @media (max-width: 760px) {
+    header { grid-template-columns: 1fr; }
+    header, main, footer {
+      padding-left: var(--space-3);
+      padding-right: var(--space-3);
+    }
+  }
 
   @media (max-width: 420px) {
-    .panel { padding: 16px; }
+    .panel { padding: var(--space-3); }
     h1 { font-size: var(--text-2xl); }
     .actions button { width: 100%; }
   }
@@ -385,8 +398,10 @@
 </head>
 <body>
 <header>
-  <h1>Pierwsze uruchomienie</h1>
-  <p class="lede">Kilka pytań o Ciebie i Twoje poszukiwania. Zajmie to chwilę, a potem narzędzie samo znajdzie oferty.</p>
+  <div class="hero">
+    <h1>Pierwsze uruchomienie</h1>
+    <p class="lede">Kilka pytań o Ciebie i Twoje poszukiwania. Zajmie to chwilę, a potem narzędzie samo znajdzie oferty.</p>
+  </div>
   <p class="privacy">Ten formularz zapisuje dane tylko na tym komputerze. Przy ocenie ofert i tworzeniu CV Twoje dane trafią do wybranego dostawcy modelu AI.</p>
 </header>
 
