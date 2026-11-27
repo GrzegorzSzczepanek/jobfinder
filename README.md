@@ -47,3 +47,6 @@ JustJoin i NoFluffJobs są czytane przez `/api/`, które blokują w `robots.txt`
 ```sh
 node --test ext/providers/*.test.mjs ext/cv/*.test.mjs ext/careers/*.test.mjs ext/companies/*.test.mjs ext/onboarding/*.test.mjs scripts/*.test.mjs
 ```
+
+Test integracyjny ekranu startowego (`ext/onboarding/server.test.mjs`) uruchamia się tylko wtedy, gdy obok `ext/`
+istnieje checkout `career-ops` (i jest `pdftotext`); inaczej jest pomijany.
