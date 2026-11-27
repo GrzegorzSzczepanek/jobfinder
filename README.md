@@ -39,8 +39,9 @@ JustJoin i NoFluffJobs są czytane przez `/api/`, które blokują w `robots.txt`
 
 - `scripts/llm-eval.mjs`: ocena oferty przez DeepSeek lub Kimi.
 - `scripts/odysseus_import.py`: klucze i alerty mailowe z lokalnego Odysseusa (tylko odczyt).
-- `scripts/render-latex-cv.mjs`: CV z własnego `career-ops/resume.tex`. Podpięcie pod przycisk w web UI to lokalna
-  zmiana w career-ops, której świeża instalacja nie zawiera.
+- `scripts/render-latex-cv.mjs`: CV z własnego `career-ops/resume.tex`.
+  `node scripts/install-latex-cv.mjs` podpina go pod przycisk PDF w web UI career-ops.
+  Instalator jest idempotentny: `--check` pokazuje plan bez zapisu, `--force` nadpisuje istniejące pliki.
 
 ## Testy
 
