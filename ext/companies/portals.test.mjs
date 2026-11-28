@@ -51,6 +51,8 @@ test('turns detected ATS links into scannable board urls', () => {
     ['teamtailor', 'https://centra.teamtailor.com/', 'https://centra.teamtailor.com'],
     ['peopleforce', 'https://univio.peopleforce.io/careers/v/1-x/a/new', 'https://univio.peopleforce.io/careers'],
     ['erecruiter', 'https://skk.erecruiter.pl/Offer.aspx?oid=1&amp;cfg=3782050095BE4B1BBD0D9BB6141B5191', 'https://skk.erecruiter.pl/Code.ashx?cfg=3782050095be4b1bbd0d9bb6141b5191'],
+    ['erecruiter', 'https://system.erecruiter.pl/Offer.aspx?oid=1&amp;cfg=3782050095BE4B1BBD0D9BB6141B5191', 'https://system.erecruiter.pl/Code.ashx?cfg=3782050095be4b1bbd0d9bb6141b5191'],
+    ['erecruiter', 'https://form.erecruiter.pl/Code.ashx?cfg=3782050095BE4B1BBD0D9BB6141B5191', 'https://form.erecruiter.pl/Code.ashx?cfg=3782050095be4b1bbd0d9bb6141b5191'],
     ['workday', 'https://accenture.wd103.myworkdayjobs.com/AccentureCareers/userHome', 'https://accenture.wd103.myworkdayjobs.com/AccentureCareers'],
     ['workday', 'https://i.wd10.myworkdayjobs.com/en-US/Site/job/1', 'https://i.wd10.myworkdayjobs.com/Site'],
     ['greenhouse', 'https://boards.greenhouse.io/embed/job_board/js?for=acme', 'https://job-boards.greenhouse.io/acme'],
@@ -66,6 +68,11 @@ test('turns detected ATS links into scannable board urls', () => {
 
 test('returns null for generic hosts, forms without a board and junk', () => {
   for (const [vendor, url] of [['recruitee', 'https://recruitee.com/'], ['teamtailor', 'https://app.teamtailor.com/companies/x'], ['erecruiter', 'https://form.erecruiter.pl/form/abc'],
+    ['erecruiter', 'https://skk.erecruiter.pl.evil.com/Offer.aspx?cfg=3782050095BE4B1BBD0D9BB6141B5191'],
+    ['erecruiter', 'https://erecruiter.pl.evil.com/Offer.aspx?cfg=3782050095BE4B1BBD0D9BB6141B5191'],
+    ['erecruiter', 'https://evil.com/Offer.aspx?cfg=3782050095BE4B1BBD0D9BB6141B5191'],
+    ['erecruiter', 'https://a.b.erecruiter.pl/Offer.aspx?cfg=3782050095BE4B1BBD0D9BB6141B5191'],
+    ['erecruiter', 'https://erecruiter.pl/Offer.aspx?cfg=3782050095BE4B1BBD0D9BB6141B5191'],
     ['greenhouse', 'https://boards.greenhouse.io/embed/job_board'], ['traffit', 'https://evil.com/'], ['lever', 'not a url'], ['recruitify', 'https://a.recruitify.ai/jobs']]) {
     assert.equal(boardFromAts(vendor, url), null, url);
   }
