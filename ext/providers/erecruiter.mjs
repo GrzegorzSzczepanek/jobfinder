@@ -1,5 +1,5 @@
-const ORIGIN = 'https://skk.erecruiter.pl';
 const API_PATH = '/GetHtml.ashx';
+const TENANT_PATTERN = /^([a-z0-9-]+)\.erecruiter\.pl$/;
 
 const ID_ATTRS = {
   offerId: /\bofferId\s*=\s*(['"])(\d+)\1/,
@@ -11,7 +11,7 @@ const ID_ATTRS = {
 const ROW_PATTERN = /<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi;
 const CELL_PATTERN = /<td\b[^>]*>([\s\S]*?)<\/td>/gi;
 
-function cfgValue(entry) {
+function entryConfig(entry) {
   if (!entry || typeof entry.careers_url !== 'string') return null;
   let parsed;
   try {
@@ -20,16 +20,17 @@ function cfgValue(entry) {
     return null;
   }
   if (parsed.protocol !== 'https:') return null;
-  if (parsed.hostname !== 'skk.erecruiter.pl') return null;
+  const tenant = TENANT_PATTERN.exec(parsed.hostname);
+  if (!tenant) return null;
   const cfg = parsed.searchParams.get('cfg');
   if (typeof cfg !== 'string' || !/^[0-9a-fA-F]{32}$/.test(cfg)) return null;
-  return cfg.toLowerCase();
+  return { origin: `https://${tenant[1]}.erecruiter.pl`, cfg: cfg.toLowerCase() };
 }
 
 function detect(entry) {
-  const cfg = cfgValue(entry);
-  if (!cfg) return null;
-  return { url: `${ORIGIN}${API_PATH}?cfg=${cfg}&filters=all&grid=all&jsoncallback=cb` };
+  const config = entryConfig(entry);
+  if (!config) return null;
+  return { url: `${config.origin}${API_PATH}?cfg=${config.cfg}&filters=all&grid=all&jsoncallback=cb` };
 }
 
 function parseJsonp(text) {
@@ -83,7 +84,7 @@ function totalPages(htm) {
   return match ? Number(match[2]) : 0;
 }
 
-function collect(htm, cfg, company, locationIndex, seen, jobs) {
+function collect(htm, origin, cfg, company, locationIndex, seen, jobs) {
   for (const match of htm.matchAll(ROW_PATTERN)) {
     const attrs = match[1];
     const ids = {};
@@ -107,7 +108,7 @@ function collect(htm, cfg, company, locationIndex, seen, jobs) {
       : cells[cells.length - 1];
     jobs.push({
       title: cells[0],
-      url: `${ORIGIN}/Offer.aspx?oid=${ids.offerId}&cfg=${cfg}&ejoId=${ids.externalJobOfferId}`
+      url: `${origin}/Offer.aspx?oid=${ids.offerId}&cfg=${cfg}&ejoId=${ids.externalJobOfferId}`
         + `&ejorId=${ids.externalJobOfferRegionId}&comId=${ids.comId}`,
       company,
       location,
@@ -116,21 +117,21 @@ function collect(htm, cfg, company, locationIndex, seen, jobs) {
 }
 
 async function fetch(entry, ctx) {
-  const cfg = cfgValue(entry);
-  const detected = cfg ? detect(entry) : null;
+  const config = entryConfig(entry);
+  const detected = config ? detect(entry) : null;
   if (!detected) throw new Error('erecruiter: untrusted entry');
 
   const firstHtm = parseJsonp(await ctx.fetchText(detected.url, { redirect: 'error' }));
   const locationIndex = workPlaceIndex(firstHtm);
   const seen = new Set();
   const jobs = [];
-  collect(firstHtm, cfg, entry.name, locationIndex, seen, jobs);
+  collect(firstHtm, config.origin, config.cfg, entry.name, locationIndex, seen, jobs);
 
   const lastPage = Math.min(totalPages(firstHtm), entry.max_pages || 20);
   for (let pn = 2; pn <= lastPage; pn += 1) {
-    const url = `${ORIGIN}${API_PATH}?cfg=${cfg}&grid=rows&pn=${pn}&jsoncallback=cb`;
+    const url = `${config.origin}${API_PATH}?cfg=${config.cfg}&grid=rows&pn=${pn}&jsoncallback=cb`;
     const htm = parseJsonp(await ctx.fetchText(url, { redirect: 'error' }));
-    collect(htm, cfg, entry.name, locationIndex, seen, jobs);
+    collect(htm, config.origin, config.cfg, entry.name, locationIndex, seen, jobs);
   }
 
   return jobs;
