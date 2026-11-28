@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, statSync, symlinkSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { saveUpload, saveCvMarkdown } from './files.mjs';
 
 const root = () => mkdtempSync(join(tmpdir(), 'onb-'));
@@ -55,6 +55,22 @@ test('refuses to write through a symlinked folder', () => {
   symlinkSync(outside, join(r, 'documents', 'cv'));
   assert.throws(() => saveUpload(r, { kind: 'cv', name: 'a.pdf', data: pdf }), /symlink/);
   assert.ok(!existsSync(join(outside, 'a.pdf')));
+});
+
+test('symlink refusal message does not leak the directory path', () => {
+  const r = root();
+  const outside = root();
+  mkdirSync(join(r, 'documents'));
+  symlinkSync(outside, join(r, 'documents', 'cv'));
+  let message;
+  try {
+    saveUpload(r, { kind: 'cv', name: 'a.pdf', data: pdf });
+  } catch (e) {
+    message = e.message;
+  }
+  assert.ok(message, 'expected the upload to be refused');
+  assert.ok(!message.includes(r), `message contains the root path: ${message}`);
+  assert.ok(!message.includes(sep), `message contains a path separator: ${message}`);
 });
 
 test('saveCvMarkdown writes cv.md once and never overwrites it', () => {
