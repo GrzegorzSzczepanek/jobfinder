@@ -1,7 +1,7 @@
 // Needs a career-ops checkout (../../career-ops); writes only into a temporary data folder.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, statSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -78,4 +78,12 @@ test('a full setup writes a usable profile and keeps it on a second run', { skip
   const second = JSON.parse((await s.call('/api/setup', { body: JSON.stringify({ ...form, full_name: 'Ktoś Inny' }) })).data);
   assert.ok(second.kept.length > 0);
   assert.equal(readFileSync(join(s.root, 'config', 'profile.yml'), 'utf8'), profile);
+});
+
+test('setup writes the profile files with mode 0600', { skip: !installed, timeout: 120_000 }, async (t) => {
+  const s = await start(t);
+  assert.equal((await s.call('/api/setup', { body: JSON.stringify(form) })).status, 200);
+  for (const name of ['portals.yml', join('data', 'applications.md')]) {
+    assert.equal(statSync(join(s.root, name)).mode & 0o777, 0o600, name);
+  }
 });
