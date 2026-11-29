@@ -2,6 +2,13 @@ const ITEM = '\\item';
 const ITEMIZE_END = '\\end{itemize}';
 const DOCUMENT_BEGIN = '\\begin{document}';
 
+export const TEMPLATE = {
+  profile: 'Profile',
+  skills: 'Technical Skills',
+  projects: 'Selected Projects',
+  separator: '\\vspace{2pt}',
+};
+
 function escapeTex(text) {
   let out = '';
   let bold = false;
@@ -52,8 +59,8 @@ function findSection(source, title) {
   return { bodyStart, bodyEnd };
 }
 
-function applyProfile(source, text) {
-  const sec = findSection(source, 'Profile');
+function applyProfile(source, text, template) {
+  const sec = findSection(source, template.profile);
   if (!sec) return source;
   const lines = source.slice(sec.bodyStart, sec.bodyEnd).split('\n');
   const replacement = escapeTex(text).split('\n');
@@ -85,10 +92,10 @@ function replaceSkillEntry(body, key, value) {
   return body.slice(0, start) + escapeTex(value) + body.slice(end);
 }
 
-function applySkills(source, skills) {
+function applySkills(source, skills, template) {
   let result = source;
   for (const [key, value] of Object.entries(skills)) {
-    const sec = findSection(result, 'Technical Skills');
+    const sec = findSection(result, template.skills);
     if (!sec) throw new Error('Unknown skill category: ' + key);
     const body = result.slice(sec.bodyStart, sec.bodyEnd);
     const updated = replaceSkillEntry(body, key, value);
@@ -237,8 +244,8 @@ function renderProject(project) {
   return out;
 }
 
-function applyProjects(source, projects) {
-  const sec = findSection(source, 'Selected Projects');
+function applyProjects(source, projects, template) {
+  const sec = findSection(source, template.projects);
   if (!sec) throw new Error('Unknown project: selected projects section missing');
   const body = source.slice(sec.bodyStart, sec.bodyEnd);
   const blocks = parseBlocks(body);
@@ -264,16 +271,17 @@ function applyProjects(source, projects) {
   const lastEnd = Math.max(...blocks.map((b) => b.end));
   const rebuilt =
     body.slice(0, firstStart) +
-    emitted.join('\n\n\\vspace{2pt}\n') +
+    emitted.join('\n\n' + template.separator + '\n') +
     body.slice(lastEnd);
   return source.slice(0, sec.bodyStart) + rebuilt + source.slice(sec.bodyEnd);
 }
 
-export function applyTailoring(texSource, spec = {}) {
+export function applyTailoring(texSource, spec = {}, options = {}) {
+  const template = { ...TEMPLATE, ...options.template };
   let result = texSource;
-  if (spec.profile !== undefined) result = applyProfile(result, spec.profile);
-  if (spec.skills) result = applySkills(result, spec.skills);
+  if (spec.profile !== undefined) result = applyProfile(result, spec.profile, template);
+  if (spec.skills) result = applySkills(result, spec.skills, template);
   if (spec.bullets) result = applyBullets(result, spec.bullets);
-  if (spec.projects) result = applyProjects(result, spec.projects);
+  if (spec.projects) result = applyProjects(result, spec.projects, template);
   return result;
 }
