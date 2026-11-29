@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mergeBoards, boardFromAts } from './portals.mjs';
+import { mergeBoards, boardFromAts, boardHandlers } from './portals.mjs';
 
 const base = `# comment kept
 title_filter:
@@ -76,6 +76,34 @@ test('returns null for generic hosts, forms without a board and junk', () => {
     ['greenhouse', 'https://boards.greenhouse.io/embed/job_board'], ['traffit', 'https://evil.com/'], ['lever', 'not a url'], ['recruitify', 'https://a.recruitify.ai/jobs']]) {
     assert.equal(boardFromAts(vendor, url), null, url);
   }
+});
+
+test('every known vendor maps to a handler and still resolves', () => {
+  const samples = {
+    traffit: 'https://iteo.traffit.com/public/an/abc',
+    recruitee: 'https://addepto.recruitee.com/o/send-cv',
+    teamtailor: 'https://centra.teamtailor.com/',
+    peopleforce: 'https://univio.peopleforce.io/careers/v/1-x/a/new',
+    erecruiter: 'https://skk.erecruiter.pl/Offer.aspx?cfg=3782050095BE4B1BBD0D9BB6141B5191',
+    workday: 'https://accenture.wd103.myworkdayjobs.com/AccentureCareers/userHome',
+    greenhouse: 'https://boards.greenhouse.io/embed/job_board/js?for=acme',
+    lever: 'https://jobs.lever.co/airslate/123/apply',
+    ashby: 'https://jobs.ashbyhq.com/upside/embed',
+    workable: 'https://apply.workable.com/netguru/',
+    smartrecruiters: 'https://careers.smartrecruiters.com/BoschGroup/poland',
+    personio: 'https://cdq-ag.jobs.personio.de/job/2855512',
+    breezy: 'https://proexe-eu.breezy.hr/',
+  };
+  assert.deepEqual(Object.keys(boardHandlers).sort(), Object.keys(samples).sort());
+  for (const vendor of Object.keys(boardHandlers)) {
+    assert.equal(typeof boardHandlers[vendor], 'function', vendor);
+    assert.equal(typeof boardFromAts(vendor, samples[vendor]), 'string', vendor);
+  }
+});
+
+test('an unknown vendor returns null', () => {
+  assert.equal(boardHandlers.recruitify, undefined);
+  assert.equal(boardFromAts('recruitify', 'https://a.recruitify.ai/jobs'), null);
 });
 
 test('the shipped board list merges cleanly', () => {
