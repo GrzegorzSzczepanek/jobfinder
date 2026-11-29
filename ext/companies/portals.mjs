@@ -133,123 +133,124 @@ function hostFromUtm(value) {
   return value.toLowerCase();
 }
 
+export const boardHandlers = {
+  traffit(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'traffit.com');
+    return subdomain ? `https://${subdomain}.traffit.com/career` : null;
+  },
+
+  recruitee(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'recruitee.com');
+    return subdomain ? `https://${subdomain}.recruitee.com` : null;
+  },
+
+  teamtailor(parsed, hostname) {
+    const subdomain = subdomainOf(hostname, 'teamtailor.com');
+    if (subdomain === null) {
+      return null;
+    }
+    if (subdomain && !GENERIC_SUBDOMAINS.has(subdomain)) {
+      return `https://${subdomain}.teamtailor.com`;
+    }
+    const customHost = hostFromUtm(parsed.searchParams.get('utm_content'));
+    return customHost ? `https://${customHost}` : null;
+  },
+
+  peopleforce(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'peopleforce.io');
+    if (!subdomain || !/^\/careers(?:\/|$)/i.test(parsed.pathname)) {
+      return null;
+    }
+    return `https://${subdomain}.peopleforce.io/careers`;
+  },
+
+  erecruiter(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'erecruiter.pl');
+    if (!subdomain || !/^[a-z0-9-]+$/.test(subdomain) || !['/offer.aspx', '/code.ashx'].includes(parsed.pathname.toLowerCase())) {
+      return null;
+    }
+    const cfg = parsed.searchParams.get('cfg');
+    if (!cfg || !/^[0-9a-f]{32}$/i.test(cfg)) {
+      return null;
+    }
+    return `https://${subdomain}.erecruiter.pl/Code.ashx?cfg=${cfg.toLowerCase()}`;
+  },
+
+  workday(parsed, hostname) {
+    const match = /^(.+)\.wd\d+\.myworkdayjobs\.com$/i.exec(hostname);
+    if (!match || !match[1] || GENERIC_SUBDOMAINS.has(match[1])) {
+      return null;
+    }
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    if (segments.length > 0 && /^[a-z]{2}(?:-[a-z]{2})?$/i.test(segments[0])) {
+      segments.shift();
+    }
+    return segments.length > 0 ? `https://${hostname}/${segments[0]}` : null;
+  },
+
+  greenhouse(parsed, hostname) {
+    const subdomain = subdomainOf(hostname, 'greenhouse.io');
+    if (!subdomain || GENERIC_SUBDOMAINS.has(subdomain)) {
+      return null;
+    }
+    let token = parsed.searchParams.get('for');
+    if (!token) {
+      const segment = firstSegment(parsed.pathname);
+      if (segment && segment.toLowerCase() !== 'embed') {
+        token = segment;
+      }
+    }
+    if (!token || !/^[a-z0-9][a-z0-9_-]*$/i.test(token)) {
+      return null;
+    }
+    return `https://job-boards.greenhouse.io/${token}`;
+  },
+
+  lever(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'lever.co');
+    const segment = firstSegment(parsed.pathname);
+    return subdomain && segment ? `https://jobs.lever.co/${segment}` : null;
+  },
+
+  ashby(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'ashbyhq.com');
+    const segment = firstSegment(parsed.pathname);
+    return subdomain && segment ? `https://jobs.ashbyhq.com/${segment}` : null;
+  },
+
+  workable(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'workable.com');
+    const segment = firstSegment(parsed.pathname);
+    return subdomain && segment ? `https://apply.workable.com/${segment}` : null;
+  },
+
+  smartrecruiters(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'smartrecruiters.com');
+    const segment = firstSegment(parsed.pathname);
+    return subdomain && segment ? `https://careers.smartrecruiters.com/${segment}` : null;
+  },
+
+  personio(parsed, hostname) {
+    if (!/^[a-z0-9-]+\.jobs\.personio\.(?:de|com)$/i.test(hostname)) {
+      return null;
+    }
+    return `https://${hostname}`;
+  },
+
+  breezy(parsed, hostname) {
+    const subdomain = boardSubdomain(hostname, 'breezy.hr');
+    return subdomain ? `https://${subdomain}.breezy.hr` : null;
+  },
+};
+
 export function boardFromAts(vendor, url) {
+  const handler = boardHandlers[vendor];
+  if (!handler) {
+    return null;
+  }
   const parsed = parseHttpsUrl(url);
   if (!parsed) {
     return null;
   }
-  const hostname = parsed.hostname.toLowerCase();
-
-  switch (vendor) {
-    case 'traffit': {
-      const subdomain = boardSubdomain(hostname, 'traffit.com');
-      return subdomain ? `https://${subdomain}.traffit.com/career` : null;
-    }
-
-    case 'recruitee': {
-      const subdomain = boardSubdomain(hostname, 'recruitee.com');
-      return subdomain ? `https://${subdomain}.recruitee.com` : null;
-    }
-
-    case 'teamtailor': {
-      const subdomain = subdomainOf(hostname, 'teamtailor.com');
-      if (subdomain === null) {
-        return null;
-      }
-      if (subdomain && !GENERIC_SUBDOMAINS.has(subdomain)) {
-        return `https://${subdomain}.teamtailor.com`;
-      }
-      const customHost = hostFromUtm(parsed.searchParams.get('utm_content'));
-      return customHost ? `https://${customHost}` : null;
-    }
-
-    case 'peopleforce': {
-      const subdomain = boardSubdomain(hostname, 'peopleforce.io');
-      if (!subdomain || !/^\/careers(?:\/|$)/i.test(parsed.pathname)) {
-        return null;
-      }
-      return `https://${subdomain}.peopleforce.io/careers`;
-    }
-
-    case 'erecruiter': {
-      const subdomain = boardSubdomain(hostname, 'erecruiter.pl');
-      if (!subdomain || !/^[a-z0-9-]+$/.test(subdomain) || !['/offer.aspx', '/code.ashx'].includes(parsed.pathname.toLowerCase())) {
-        return null;
-      }
-      const cfg = parsed.searchParams.get('cfg');
-      if (!cfg || !/^[0-9a-f]{32}$/i.test(cfg)) {
-        return null;
-      }
-      return `https://${subdomain}.erecruiter.pl/Code.ashx?cfg=${cfg.toLowerCase()}`;
-    }
-
-    case 'workday': {
-      const match = /^(.+)\.wd\d+\.myworkdayjobs\.com$/i.exec(hostname);
-      if (!match || !match[1] || GENERIC_SUBDOMAINS.has(match[1])) {
-        return null;
-      }
-      const segments = parsed.pathname.split('/').filter(Boolean);
-      if (segments.length > 0 && /^[a-z]{2}(?:-[a-z]{2})?$/i.test(segments[0])) {
-        segments.shift();
-      }
-      return segments.length > 0 ? `https://${hostname}/${segments[0]}` : null;
-    }
-
-    case 'greenhouse': {
-      const subdomain = subdomainOf(hostname, 'greenhouse.io');
-      if (!subdomain || GENERIC_SUBDOMAINS.has(subdomain)) {
-        return null;
-      }
-      let token = parsed.searchParams.get('for');
-      if (!token) {
-        const segment = firstSegment(parsed.pathname);
-        if (segment && segment.toLowerCase() !== 'embed') {
-          token = segment;
-        }
-      }
-      if (!token || !/^[a-z0-9][a-z0-9_-]*$/i.test(token)) {
-        return null;
-      }
-      return `https://job-boards.greenhouse.io/${token}`;
-    }
-
-    case 'lever': {
-      const subdomain = boardSubdomain(hostname, 'lever.co');
-      const segment = firstSegment(parsed.pathname);
-      return subdomain && segment ? `https://jobs.lever.co/${segment}` : null;
-    }
-
-    case 'ashby': {
-      const subdomain = boardSubdomain(hostname, 'ashbyhq.com');
-      const segment = firstSegment(parsed.pathname);
-      return subdomain && segment ? `https://jobs.ashbyhq.com/${segment}` : null;
-    }
-
-    case 'workable': {
-      const subdomain = boardSubdomain(hostname, 'workable.com');
-      const segment = firstSegment(parsed.pathname);
-      return subdomain && segment ? `https://apply.workable.com/${segment}` : null;
-    }
-
-    case 'smartrecruiters': {
-      const subdomain = boardSubdomain(hostname, 'smartrecruiters.com');
-      const segment = firstSegment(parsed.pathname);
-      return subdomain && segment ? `https://careers.smartrecruiters.com/${segment}` : null;
-    }
-
-    case 'personio': {
-      if (!/^[a-z0-9-]+\.jobs\.personio\.(?:de|com)$/i.test(hostname)) {
-        return null;
-      }
-      return `https://${hostname}`;
-    }
-
-    case 'breezy': {
-      const subdomain = boardSubdomain(hostname, 'breezy.hr');
-      return subdomain ? `https://${subdomain}.breezy.hr` : null;
-    }
-
-    default:
-      return null;
-  }
+  return handler(parsed, parsed.hostname.toLowerCase());
 }
