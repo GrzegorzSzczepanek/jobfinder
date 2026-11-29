@@ -45,6 +45,25 @@ test('rejects foreign hosts, origins and missing tokens before writing anything'
   assert.match(page.headers['content-security-policy'], /frame-ancestors 'none'/);
 });
 
+test('serves a per-response CSP nonce shared by the inline script and style', async (t) => {
+  const s = await start(t);
+  const first = await s.call('/', { method: 'GET' });
+  const csp = first.headers['content-security-policy'];
+  const nonce = csp.match(/script-src 'nonce-([^']+)'/)[1];
+  assert.ok(nonce.length >= 16);
+  assert.ok(csp.includes(`style-src 'nonce-${nonce}'`));
+  assert.ok(!/script-src[^;]*unsafe-inline/.test(csp));
+  assert.ok(first.data.includes(`<script nonce="${nonce}">`));
+  assert.ok(first.data.includes(`<style nonce="${nonce}">`));
+  assert.ok(!first.data.includes('__CSP_NONCE__'));
+
+  const second = await s.call('/', { method: 'GET' });
+  const nonce2 = second.headers['content-security-policy'].match(/script-src 'nonce-([^']+)'/)[1];
+  assert.notEqual(nonce, nonce2);
+  assert.ok(second.data.includes(`<script nonce="${nonce2}">`));
+  assert.ok(!second.data.includes(`nonce="${nonce}"`));
+});
+
 test('uploads, validates and accepts a resent template', async (t) => {
   const s = await start(t);
   assert.equal((await s.call('/api/upload?kind=cv&name=a.exe', { body: 'a' })).status, 400);
