@@ -1,4 +1,6 @@
 const API_PATH = '/public/job_posts/published';
+// Values this long are descriptions, not short facts such as a city or a level.
+const MAX_SHORT_FIELD_LENGTH = 40;
 
 const EXCLUDED_FIELDS = new Set([
   'description',
@@ -42,7 +44,7 @@ function workMode(values) {
     if (EXCLUDED_FIELDS.has(value.field_id)) continue;
     if (typeof value.value !== 'string') continue;
     const text = stripHtml(value.value);
-    if (text.length >= 40) continue;
+    if (text.length >= MAX_SHORT_FIELD_LENGTH) continue;
     for (const [pattern, label] of MODE_PATTERNS) {
       if (pattern.test(text) && !modes.includes(label)) modes.push(label);
     }

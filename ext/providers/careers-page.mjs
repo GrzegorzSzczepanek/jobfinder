@@ -2,10 +2,21 @@
 // renders the page in headless Chromium and keeps the links that name a job.
 // Explicit only (`provider: careers-page`); the scanner applies its own title filter and dedup.
 import { isIP } from 'node:net';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { extractJobLinks } from '../careers/links.mjs';
 
 const MAX_PARALLEL = 3;
 const NAVIGATION_MS = 20_000;
+const IDLE_WAIT_MS = 6000;
+const MAX_FRAMES = 6;
+const MAX_LINKS_PER_FRAME = 600;
+const DEFAULT_PLAYWRIGHT = '../../career-ops/node_modules/playwright/index.mjs';
+
+/** Playwright lives in the career-ops checkout; JOBFINDER_CORE points to it when it is not the default. */
+export function playwrightPath(env = process.env) {
+  return env.JOBFINDER_CORE ? join(env.JOBFINDER_CORE, 'node_modules/playwright/index.mjs') : DEFAULT_PLAYWRIGHT;
+}
 
 export function allowedUrl(raw) {
   let url;
@@ -34,7 +45,11 @@ async function limited(task) {
 }
 
 export async function renderLinks(pageUrl) {
-  const { chromium } = await import('../../career-ops/node_modules/playwright/index.mjs');
+  const path = playwrightPath();
+  const specifier = path.startsWith('.') ? path : pathToFileURL(path).href;
+  const { chromium } = await import(specifier).catch((e) => {
+    throw new Error(`careers-page: cannot load Playwright from ${path}: ${e.message}`);
+  });
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ acceptDownloads: false, serviceWorkers: 'block' });
@@ -46,11 +61,11 @@ export async function renderLinks(pageUrl) {
     });
     const page = await context.newPage();
     await page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: NAVIGATION_MS });
-    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+    await page.waitForLoadState('networkidle', { timeout: IDLE_WAIT_MS }).catch(() => {});
     const links = [];
-    for (const frame of page.frames().slice(0, 6)) {
+    for (const frame of page.frames().slice(0, MAX_FRAMES)) {
       const found = await frame
-        .$$eval('a[href]', (as) => as.slice(0, 600).map((a) => ({ href: a.href, text: a.innerText })))
+        .$$eval('a[href]', (as) => as.slice(0, MAX_LINKS_PER_FRAME).map((a) => ({ href: a.href, text: a.innerText })))
         .catch(() => []);
       links.push(...found);
     }

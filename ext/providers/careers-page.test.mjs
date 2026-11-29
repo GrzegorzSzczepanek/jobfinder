@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import provider, { allowedUrl } from './careers-page.mjs';
+import provider, { allowedUrl, playwrightPath } from './careers-page.mjs';
 
 test('blocks non-web, local and address-literal targets', () => {
   assert.ok(allowedUrl('https://acme.pl/kariera'));
@@ -25,4 +25,9 @@ test('renders at most three pages at once', async () => {
   const ctx = { renderLinks: async () => { peak = Math.max(peak, ++now); await new Promise((r) => setTimeout(r, 10)); now -= 1; return []; } };
   await Promise.all(Array.from({ length: 9 }, (_, i) => provider.fetch({ name: 'x', careers_url: `https://acme.pl/k/${i}` }, ctx)));
   assert.equal(peak, 3);
+});
+
+test('playwright path defaults to the checkout and follows JOBFINDER_CORE', () => {
+  assert.equal(playwrightPath({}), '../../career-ops/node_modules/playwright/index.mjs');
+  assert.equal(playwrightPath({ JOBFINDER_CORE: '/x' }), '/x/node_modules/playwright/index.mjs');
 });

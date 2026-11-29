@@ -1,4 +1,5 @@
 const API_PATH = '/GetHtml.ashx';
+const DEFAULT_MAX_PAGES = 20;
 const TENANT_PATTERN = /^([a-z0-9-]+)\.erecruiter\.pl$/;
 
 const ID_ATTRS = {
@@ -116,6 +117,11 @@ function collect(htm, origin, cfg, company, locationIndex, seen, jobs) {
   }
 }
 
+function maxPages(entry) {
+  const value = entry?.max_pages;
+  return Number.isInteger(value) && value > 0 ? value : DEFAULT_MAX_PAGES;
+}
+
 async function fetch(entry, ctx) {
   const config = entryConfig(entry);
   const detected = config ? detect(entry) : null;
@@ -127,7 +133,7 @@ async function fetch(entry, ctx) {
   const jobs = [];
   collect(firstHtm, config.origin, config.cfg, entry.name, locationIndex, seen, jobs);
 
-  const lastPage = Math.min(totalPages(firstHtm), entry.max_pages || 20);
+  const lastPage = Math.min(totalPages(firstHtm), maxPages(entry));
   for (let pn = 2; pn <= lastPage; pn += 1) {
     const url = `${config.origin}${API_PATH}?cfg=${config.cfg}&grid=rows&pn=${pn}&jsoncallback=cb`;
     const htm = parseJsonp(await ctx.fetchText(url, { redirect: 'error' }));

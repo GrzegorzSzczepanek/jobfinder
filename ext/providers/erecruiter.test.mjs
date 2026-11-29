@@ -91,3 +91,11 @@ test('rejects untrusted entries and unreadable responses', async () => {
     await assert.rejects(erecruiter.fetch(entry, site([bad])), /erecruiter/, bad);
   }
 });
+
+test('max_pages falls back to 20 for non-positive or non-integer values', async () => {
+  for (const max_pages of [0, -1, 'x', 1.5, undefined]) {
+    const net = site([jsonp(row(1, 'Dev', 'Lublin') + footer(30, 1)), ...Array.from({ length: 40 }, (_, i) => jsonp(row(100 + i, 'Dev', 'Lublin') + footer(30, i + 2)))]);
+    await erecruiter.fetch({ ...entry, max_pages }, net);
+    assert.equal(net.asked.length, 20, String(max_pages));
+  }
+});
