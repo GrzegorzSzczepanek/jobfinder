@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { corePath } from './core-path.mjs';
 
 export const PROVIDERS = {
   deepseek: { url: 'https://api.deepseek.com', model: 'deepseek-flash', env: 'DEEPSEEK' },
@@ -26,13 +27,13 @@ export function childEnv(name, env) {
 
 function main([name, ...rest]) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+  const careerOps = corePath(root);
   // The first file wins: keys saved in the web UI, then a hand-written ./.env.
-  for (const envFile of [join(root, 'career-ops', '.env'), join(root, '.env')]) {
+  for (const envFile of [join(careerOps, '.env'), join(root, '.env')]) {
     if (existsSync(envFile)) process.loadEnvFile(envFile);
   }
   // The child runs inside career-ops, so a relative --file has to be resolved here.
   const args = rest.map((a, i) => (rest[i - 1] === '--file' ? resolve(a) : a));
-  const careerOps = join(root, 'career-ops');
   const res = spawnSync(process.execPath, [join(careerOps, 'openai-eval.mjs'), ...args], {
     cwd: careerOps,
     env: childEnv(name, process.env),
