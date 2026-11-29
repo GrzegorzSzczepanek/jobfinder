@@ -245,7 +245,7 @@
 <header>
   <h1>Pierwsze uruchomienie</h1>
   <p class="lede">Kilka pytań o Ciebie i Twoje poszukiwania. Zajmie to chwilę, a potem narzędzie samo znajdzie oferty.</p>
-  <p class="privacy">Ten formularz zapisuje dane tylko na tym komputerze. Przy ocenie ofert i tworzeniu CV Twoje dane trafią do wybranego dostawcy modelu AI.</p>
+  <p id="privacy-header" class="privacy">Ten formularz zapisuje dane tylko na tym komputerze. Przy ocenie ofert i tworzeniu CV Twoje dane trafią do wybranego dostawcy modelu AI.</p>
 </header>
 
 <main>
@@ -401,15 +401,12 @@
     <p id="form-error" class="message message-error" role="alert" aria-live="assertive" tabindex="-1"></p>
     <p id="form-status" class="message" role="status" aria-live="polite"></p>
 
-    <section id="result" class="result" hidden aria-labelledby="result-title" tabindex="-1">
-      <h2 id="result-title">Gotowe</h2>
-      <p class="hint">Możesz już szukać ofert.</p>
-    </section>
+    <section id="result" class="result" hidden tabindex="-1"></section>
   </form>
 </main>
 
 <footer>
-  <p class="footer-note">Ten formularz zapisuje dane tylko na tym komputerze. Przy ocenie ofert i tworzeniu CV Twoje dane trafią do wybranego dostawcy modelu AI.</p>
+  <p id="privacy-footer" class="footer-note"></p>
 </footer>
 
 <script>
@@ -420,7 +417,6 @@
   var UPLOAD_URL = "/api/upload";
   var SETUP_URL = "/api/setup";
   var SCAN_URL = "/api/scan";
-  var CSRF_HEADER = "x-csrf-token";
 
   var form = document.getElementById("setup-form");
   var submitButton = document.getElementById("submit-button");
@@ -428,6 +424,22 @@
   var errorBox = document.getElementById("form-error");
   var statusBox = document.getElementById("form-status");
   var resultBox = document.getElementById("result");
+  var privacyHeader = document.getElementById("privacy-header");
+  var privacyFooter = document.getElementById("privacy-footer");
+
+  if (privacyHeader && privacyFooter) {
+    privacyFooter.textContent = privacyHeader.textContent;
+  }
+
+  function authHeaders(extra) {
+    var headers = { "x-csrf-token": TOKEN };
+    if (extra) {
+      for (var key in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, key)) headers[key] = extra[key];
+      }
+    }
+    return headers;
+  }
 
   function clearMessages() {
     errorBox.textContent = "";
@@ -503,12 +515,9 @@
       for (var j = 0; j < files.length; j += 1) {
         var file = files[j];
         showStatus("Wysyłam plik: " + file.name);
-        var headers = {};
-        headers[CSRF_HEADER] = TOKEN;
-        headers["content-type"] = "application/octet-stream";
         await request(UPLOAD_URL + "?kind=" + encodeURIComponent(kind) + "&name=" + encodeURIComponent(file.name), {
           method: "POST",
-          headers: headers,
+          headers: authHeaders({ "content-type": "application/octet-stream" }),
           body: file
         });
       }
@@ -565,12 +574,7 @@
       showStatus("Zapisuję ustawienia…");
       var result = await request(SETUP_URL, {
         method: "POST",
-        headers: (function () {
-          var headers = {};
-          headers[CSRF_HEADER] = TOKEN;
-          headers["content-type"] = "application/json";
-          return headers;
-        })(),
+        headers: authHeaders({ "content-type": "application/json" }),
         body: JSON.stringify(collect())
       });
       showStatus("");
@@ -588,9 +592,7 @@
     scanButton.disabled = true;
     showStatus("Szukam ofert…");
     try {
-      var headers = {};
-      headers[CSRF_HEADER] = TOKEN;
-      var result = await request(SCAN_URL, { method: "POST", headers: headers });
+      var result = await request(SCAN_URL, { method: "POST", headers: authHeaders() });
       showStatus(result.message || "Skanowanie uruchomione.");
     } catch (err) {
       showStatus("");
