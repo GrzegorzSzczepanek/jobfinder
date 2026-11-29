@@ -15,7 +15,7 @@ Istniejącego profilu nie nadpisuje.
 ## Włączenie scrapera ręcznie
 
 ```sh
-npx @santifer/career-ops@1.40.0 init     # tworzy ./career-ops (poza gitem)
+npx @santifer/career-ops init            # ta sama wersja co wyżej (tworzy ./career-ops poza gitem)
 cd career-ops && claude                  # onboarding: CV, profil, role
 cd .. && node scripts/companies.mjs install
 cd career-ops && node scan.mjs           # oferty trafiają do data/pipeline.md
@@ -32,6 +32,8 @@ Codzienny skan (macOS): `sh scripts/schedule-scan.sh install 9`.
 
 - `ext/data/boards-pl.json`: strony z ofertami (publiczne linki).
 - `ext/data/companies-wroclaw.json`: strony firm, podstrony kariery, wykryte systemy. Część domen została zgadnięta.
+
+Pliki kandydata (CV, dokumenty, odpowiedzi) są zapisywane do ignorowanego przez git katalogu `career-ops/`.
 
 JustJoin i NoFluffJobs są czytane przez `/api/`, które blokują w `robots.txt`. Korzystasz na własną odpowiedzialność.
 
