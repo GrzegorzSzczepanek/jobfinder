@@ -173,7 +173,7 @@ export function boardFromAts(vendor, url) {
 
     case 'erecruiter': {
       const subdomain = boardSubdomain(hostname, 'erecruiter.pl');
-      if (subdomain !== 'skk' || !['/offer.aspx', '/code.ashx'].includes(parsed.pathname.toLowerCase())) {
+      if (!subdomain || !/^[a-z0-9-]+$/.test(subdomain) || !['/offer.aspx', '/code.ashx'].includes(parsed.pathname.toLowerCase())) {
         return null;
       }
       const cfg = parsed.searchParams.get('cfg');

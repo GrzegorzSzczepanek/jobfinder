@@ -1,6 +1,8 @@
 import { lstatSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+export class UploadError extends Error {}
+
 const MAX_SIZE = 10 * 1024 * 1024;
 const MAX_STEM = 80;
 const MAX_CV = 200000;
@@ -44,7 +46,7 @@ function assertNotSymlink(path) {
     if (err.code === 'ENOENT') return;
     throw err;
   }
-  if (stats.isSymbolicLink()) throw new Error('refusing to write through symlink: ' + path);
+  if (stats.isSymbolicLink()) throw new UploadError('refusing to write through symlink');
 }
 
 function writeUnique(dir, stem, ext, data) {
@@ -62,11 +64,11 @@ function writeUnique(dir, stem, ext, data) {
 }
 
 function validate(kind, name, data) {
-  if (typeof kind !== 'string') throw new Error('Unknown kind');
-  if (typeof name !== 'string') throw new Error('Invalid name');
-  if (!Buffer.isBuffer(data)) throw new Error('Invalid data');
-  if (data.length === 0) throw new Error('Empty data');
-  if (data.length > MAX_SIZE) throw new Error('Data too large');
+  if (typeof kind !== 'string') throw new UploadError('Unknown kind');
+  if (typeof name !== 'string') throw new UploadError('Invalid name');
+  if (!Buffer.isBuffer(data)) throw new UploadError('Invalid data');
+  if (data.length === 0) throw new UploadError('Empty data');
+  if (data.length > MAX_SIZE) throw new UploadError('Data too large');
 }
 
 function isPdf(data) {
@@ -78,20 +80,20 @@ export function saveUpload(root, { kind, name, data } = {}) {
   const { stem, ext } = splitName(name);
 
   if (kind === 'latex') {
-    if (ext !== 'tex') throw new Error('Only .tex files are accepted');
+    if (ext !== 'tex') throw new UploadError('Only .tex files are accepted');
     const target = join(root, 'resume.tex');
     try {
       writeFileSync(target, data, { flag: 'wx', mode: 0o600 });
     } catch (err) {
-      if (err.code === 'EEXIST') throw new Error('resume.tex already exists');
+      if (err.code === 'EEXIST') throw new UploadError('resume.tex already exists');
       throw err;
     }
     return 'resume.tex';
   }
 
-  if (!DOCUMENT_KINDS.has(kind)) throw new Error('Unknown kind');
-  if (!DOCUMENT_EXTENSIONS.has(ext)) throw new Error('Unsupported file type');
-  if (ext === 'pdf' && !isPdf(data)) throw new Error('Invalid PDF');
+  if (!DOCUMENT_KINDS.has(kind)) throw new UploadError('Unknown kind');
+  if (!DOCUMENT_EXTENSIONS.has(ext)) throw new UploadError('Unsupported file type');
+  if (ext === 'pdf' && !isPdf(data)) throw new UploadError('Invalid PDF');
 
   const documents = join(root, 'documents');
   const dir = join(documents, kind);

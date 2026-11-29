@@ -4,13 +4,13 @@
 // rebinding), Origin and a per-process CSRF token. Existing profile files are never overwritten.
 import { execFile } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { buildAnswers, tunePortals } from './answers.mjs';
-import { saveCvMarkdown, saveUpload } from './files.mjs';
+import { saveCvMarkdown, saveUpload, UploadError } from './files.mjs';
 
 const run = promisify(execFile);
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -23,6 +23,12 @@ class HttpError extends Error {
     super(message);
     this.status = status;
   }
+}
+
+/** Basename of a client-supplied name, never longer than 100 chars. */
+function safeName(name) {
+  const base = String(name ?? '').split(/[\\/]/).pop() ?? '';
+  return base.slice(0, 100);
 }
 
 async function readBody(req, limit) {
@@ -83,7 +89,8 @@ async function setup(core, root, form) {
   if (written.some((f) => f.endsWith('portals.yml'))) {
     const portals = join(root, 'portals.yml');
     const cities = answers.portals.cities;
-    writeFileSync(portals, tunePortals(readFileSync(portals, 'utf8'), { cities, remote: form.remote === true, levels: form.levels }));
+    writeFileSync(portals, tunePortals(readFileSync(portals, 'utf8'), { cities, remote: form.remote === true, levels: form.levels }), { mode: 0o600 });
+    chmodSync(portals, 0o600);
     if (core === root && core === DEFAULT_CORE) {
       await run(process.execPath, [resolve(HERE, '../../scripts/companies.mjs'), 'install'], { timeout: 60_000 });
       notes.push('Dodano zapisane listy firm do skanowania.');
@@ -95,7 +102,7 @@ async function setup(core, root, form) {
   const tracker = join(root, 'data', 'applications.md');
   if (!existsSync(tracker)) {
     mkdirSync(dirname(tracker), { recursive: true });
-    writeFileSync(tracker, '# Applications Tracker\n\n| # | Date | Company | Role | Score | Status | PDF | Report | Notes |\n|---|------|---------|------|-------|--------|-----|--------|-------|\n');
+    writeFileSync(tracker, '# Applications Tracker\n\n| # | Date | Company | Role | Score | Status | PDF | Report | Notes |\n|---|------|---------|------|-------|--------|-----|--------|-------|\n', { mode: 0o600 });
   }
   if (kept.length) notes.push('Istniejące pliki profilu zostały zachowane, więc nowe odpowiedzi ich nie zmieniły.');
   notes.push('Zanim zaczniesz oceniać oferty, powiedz agentowi w career-ops: "uzupełnij mój profil z CV i dokumentów".');
@@ -144,6 +151,7 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
       }
       if (url.pathname === '/api/upload') {
         const data = await readBody(req, MAX_UPLOAD);
+        const name = safeName(url.searchParams.get('name'));
         try {
           return json(200, { ok: true, path: saveUpload(root, { kind: url.searchParams.get('kind'), name: url.searchParams.get('name'), data }) });
         } catch (e) {
@@ -152,7 +160,9 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
           if (url.searchParams.get('kind') === 'latex' && existsSync(template) && readFileSync(template).equals(data)) {
             return json(200, { ok: true, path: 'resume.tex' });
           }
-          throw new HttpError(400, `Nie zapisano pliku ${url.searchParams.get('name')}: ${e.message}`);
+          if (e instanceof UploadError) throw new HttpError(400, `Nie zapisano pliku ${name}: ${e.message}`);
+          console.error(e);
+          throw new HttpError(400, `Nie zapisano pliku ${name}: nie udało się zapisać pliku`);
         }
       }
       if (url.pathname === '/api/setup') {

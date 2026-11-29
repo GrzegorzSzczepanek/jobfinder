@@ -1,7 +1,7 @@
 // Needs a career-ops checkout (../../career-ops); writes only into a temporary data folder.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, symlinkSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -59,6 +59,20 @@ test('uploads, validates and accepts a resent template', async (t) => {
   assert.equal((await s.call('/api/scan')).status, 400);
 });
 
+test('upload errors never leak the root directory path', async (t) => {
+  const s = await start(t);
+  const outside = mkdtempSync(join(tmpdir(), 'outside-'));
+  mkdirSync(join(s.root, 'documents'));
+  symlinkSync(outside, join(s.root, 'documents', 'cv'));
+  const refusal = await s.call('/api/upload?kind=cv&name=a.pdf', { body: '%PDF-1.7 x' });
+  assert.equal(refusal.status, 400);
+  assert.ok(!refusal.data.includes(s.root), refusal.data);
+  assert.ok(!refusal.data.includes(outside), refusal.data);
+  const unsupported = await s.call('/api/upload?kind=cv&name=a.exe', { body: 'a' });
+  assert.equal(unsupported.status, 400);
+  assert.ok(!unsupported.data.includes(s.root), unsupported.data);
+});
+
 test('a full setup writes a usable profile and keeps it on a second run', { skip: !installed, timeout: 120_000 }, async (t) => {
   const s = await start(t);
   const first = await s.call('/api/setup', { body: JSON.stringify(form) });
@@ -78,4 +92,12 @@ test('a full setup writes a usable profile and keeps it on a second run', { skip
   const second = JSON.parse((await s.call('/api/setup', { body: JSON.stringify({ ...form, full_name: 'Ktoś Inny' }) })).data);
   assert.ok(second.kept.length > 0);
   assert.equal(readFileSync(join(s.root, 'config', 'profile.yml'), 'utf8'), profile);
+});
+
+test('setup writes the profile files with mode 0600', { skip: !installed, timeout: 120_000 }, async (t) => {
+  const s = await start(t);
+  assert.equal((await s.call('/api/setup', { body: JSON.stringify(form) })).status, 200);
+  for (const name of ['portals.yml', join('data', 'applications.md')]) {
+    assert.equal(statSync(join(s.root, name)).mode & 0o777, 0o600, name);
+  }
 });

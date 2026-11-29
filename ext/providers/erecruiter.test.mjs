@@ -24,6 +24,32 @@ test('detects only https skk.erecruiter.pl widget links with a 32-hex cfg', () =
   }
 });
 
+test('accepts any single-label erecruiter.pl tenant and derives its origin', () => {
+  const systemEntry = { name: 'System', careers_url: `https://system.erecruiter.pl/Code.ashx?cfg=${CFG}` };
+  assert.equal(erecruiter.detect(systemEntry).url, `https://system.erecruiter.pl/GetHtml.ashx?cfg=${CFG}&filters=all&grid=all&jsoncallback=cb`);
+});
+
+test('rejects look-alike erecruiter hosts and multi-label subdomains', async () => {
+  for (const careers_url of [
+    `https://skk.erecruiter.pl.evil.com/Code.ashx?cfg=${CFG}`,
+    `https://erecruiter.pl.evil.com/Code.ashx?cfg=${CFG}`,
+    `https://evil.com/Code.ashx?cfg=${CFG}`,
+    `https://a.b.erecruiter.pl/Code.ashx?cfg=${CFG}`,
+    `https://erecruiter.pl/Code.ashx?cfg=${CFG}`,
+  ]) {
+    assert.equal(erecruiter.detect({ name: 'x', careers_url }), null, careers_url);
+    await assert.rejects(erecruiter.fetch({ name: 'x', careers_url }, site(['x'])), /erecruiter/, careers_url);
+  }
+});
+
+test('fetches a non-skk tenant from its own origin', async () => {
+  const systemEntry = { name: 'System', careers_url: `https://system.erecruiter.pl/Code.ashx?cfg=${CFG}` };
+  const net = site([jsonp(row(7, 'Dev', 'Lublin') + footer(1, 1))]);
+  const jobs = await erecruiter.fetch(systemEntry, net);
+  assert.equal(net.asked[0][0], `https://system.erecruiter.pl/GetHtml.ashx?cfg=${CFG}&filters=all&grid=all&jsoncallback=cb`);
+  assert.equal(jobs[0].url, `https://system.erecruiter.pl/Offer.aspx?oid=7&cfg=${CFG}&ejoId=2&ejorId=3&comId=4`);
+});
+
 test('parses the real first page, then follows the page count from the footer', async () => {
   const net = site([fixture, jsonp(row(900, 'Python Dev', 'Wrocław') + footer(3, 2)), jsonp(row(901, 'ML &amp; AI Engineer (K/M) &#243;', ' Kraków ') + footer(3, 3))]);
   const jobs = await erecruiter.fetch(entry, net);
