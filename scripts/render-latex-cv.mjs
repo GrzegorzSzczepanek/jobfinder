@@ -6,8 +6,11 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { applyTailoring } from '../ext/cv/tailor.mjs';
+import { corePath } from './core-path.mjs';
 
-const CORE = resolve(dirname(fileURLToPath(import.meta.url)), '../career-ops');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const CORE = corePath(ROOT);
+const COMPILE_TIMEOUT_MS = 180_000;
 const core = (file) => import(pathToFileURL(join(CORE, file)).href);
 
 async function main(argv) {
@@ -29,7 +32,7 @@ async function main(argv) {
   const run = spawnSync(
     process.execPath,
     [join(CORE, 'generate-latex.mjs'), tex, pdf, '--compile-only', '--source', source],
-    { cwd: CORE, env: { ...process.env, CAREER_OPS_ROOT: root }, encoding: 'utf8', timeout: 180_000 },
+    { cwd: CORE, env: { ...process.env, CAREER_OPS_ROOT: root }, encoding: 'utf8', timeout: COMPILE_TIMEOUT_MS },
   );
   let result = null;
   try {
@@ -53,7 +56,7 @@ async function main(argv) {
       pdf: relative(root, pdf).split(sep).join('/'),
       html: '',
       format: 'a4',
-      date: new Date().toLocaleDateString('sv-SE'),
+      date: new Date().toISOString().slice(0, 10),
       kind: 'cv',
     };
     writeFileSync(

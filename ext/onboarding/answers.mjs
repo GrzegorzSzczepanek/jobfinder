@@ -1,6 +1,16 @@
-const LEVELS = ['intern', 'junior', 'mid', 'senior'];
+export const LEVELS = ['intern', 'junior', 'mid', 'senior'];
+export const MAX_ABOUT = 5000;
+
 const CONTROL = /[\u0000-\u001f\u007f]/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const MAX_SINGLE_LINE = 200;
+const MIN_YEARS = 0;
+const MAX_YEARS = 60;
+const STRETCH_YEARS = 1;
+const MAX_LOCALE_FIELD = 40;
+const DEFAULT_TIMEZONE = 'Europe/Warsaw';
+const DEFAULT_CURRENCY = 'PLN';
 
 const LEVEL_NEGATIVES = {
   senior: ['word:Senior', 'word:Sr', 'word:Lead', 'Principal', 'word:Staff', 'Head of', 'Director', 'Architect', 'Starszy', 'Starsza', 'word:Lider'],
@@ -13,10 +23,21 @@ function singleLine(value, field) {
   if (CONTROL.test(text)) {
     throw new Error(`${field} must be a single line`);
   }
-  if (text.length > 200) {
-    throw new Error(`${field} must be at most 200 characters`);
+  if (text.length > MAX_SINGLE_LINE) {
+    throw new Error(`${field} must be at most ${MAX_SINGLE_LINE} characters`);
   }
   return text.trim();
+}
+
+function optionalField(value, field, fallback) {
+  const text = singleLine(value, field);
+  if (!text) {
+    return fallback;
+  }
+  if (text.length > MAX_LOCALE_FIELD) {
+    throw new Error(`${field} must be at most ${MAX_LOCALE_FIELD} characters`);
+  }
+  return text;
 }
 
 function parseList(value) {
@@ -40,8 +61,8 @@ function parseYears(value) {
     return undefined;
   }
   const years = Number(text);
-  if (!Number.isFinite(years) || years < 0 || years > 60) {
-    throw new Error('years_of_experience must be a number between 0 and 60');
+  if (!Number.isFinite(years) || years < MIN_YEARS || years > MAX_YEARS) {
+    throw new Error(`years_of_experience must be a number between ${MIN_YEARS} and ${MAX_YEARS}`);
   }
   return years;
 }
@@ -81,6 +102,8 @@ export function buildAnswers(form) {
   const linkedin = singleLine(form.linkedin, 'linkedin');
   const github = singleLine(form.github, 'github');
   const salary = singleLine(form.salary, 'salary');
+  const timezone = optionalField(form.timezone, 'timezone', DEFAULT_TIMEZONE);
+  const currency = optionalField(form.currency, 'currency', DEFAULT_CURRENCY);
   const years = parseYears(form.years_of_experience);
 
   const roles = parseList(form.roles);
@@ -93,8 +116,8 @@ export function buildAnswers(form) {
   const pickedLevels = LEVELS.filter((level) => form.levels.includes(level));
 
   const about = form.about === undefined || form.about === null ? '' : String(form.about);
-  if (about.length > 5000) {
-    throw new Error('about must be at most 5000 characters');
+  if (about.length > MAX_ABOUT) {
+    throw new Error(`about must be at most ${MAX_ABOUT} characters`);
   }
 
   const keywords = parseList(form.keywords);
@@ -125,17 +148,17 @@ export function buildAnswers(form) {
     cities: cities.length ? cities : [city],
   };
   if (years !== undefined) {
-    portals.experience_filter = { stretch_years: 1 };
+    portals.experience_filter = { stretch_years: STRETCH_YEARS };
   }
 
   return {
     candidate,
     target_roles: roles,
-    compensation: { target_range: salary || 'negotiable', currency: 'PLN' },
+    compensation: { target_range: salary || 'negotiable', currency },
     location: {
       country,
       city,
-      timezone: 'Europe/Warsaw',
+      timezone,
       authorized_in: dedupe([country, 'European Union']),
       needs_sponsorship: false,
     },
@@ -189,13 +212,12 @@ function negativeValue(line) {
 
 function dropTitleNegatives(lines, levels) {
   const drop = new Set();
-  if (levels.includes('junior')) {
-    drop.add('Junior');
-  }
-  if (levels.includes('intern')) {
-    drop.add('word:Intern');
-    drop.add('word:Interns');
-    drop.add('Internship');
+  for (const level of ['junior', 'intern']) {
+    if (levels.includes(level)) {
+      for (const keyword of LEVEL_NEGATIVES[level]) {
+        drop.add(keyword);
+      }
+    }
   }
   if (drop.size === 0) {
     return lines;

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 export class UploadError extends Error {}
 
-const MAX_SIZE = 10 * 1024 * 1024;
+export const MAX_SIZE = 10 * 1024 * 1024;
 const MAX_STEM = 80;
 const MAX_CV = 200000;
 
@@ -75,6 +75,26 @@ function isPdf(data) {
   return data.length >= 5 && data.toString('latin1', 0, 5) === '%PDF-';
 }
 
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+const JPEG_MAGIC = [0xff, 0xd8, 0xff];
+const DOCX_MAGIC = [0x50, 0x4b, 0x03, 0x04];
+
+function hasMagic(data, magic) {
+  if (data.length < magic.length) return false;
+  for (let i = 0; i < magic.length; i++) if (data[i] !== magic[i]) return false;
+  return true;
+}
+
+function isUtf8Text(data) {
+  if (data.includes(0)) return false;
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(data);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function saveUpload(root, { kind, name, data } = {}) {
   validate(kind, name, data);
   const { stem, ext } = splitName(name);
@@ -94,6 +114,10 @@ export function saveUpload(root, { kind, name, data } = {}) {
   if (!DOCUMENT_KINDS.has(kind)) throw new UploadError('Unknown kind');
   if (!DOCUMENT_EXTENSIONS.has(ext)) throw new UploadError('Unsupported file type');
   if (ext === 'pdf' && !isPdf(data)) throw new UploadError('Invalid PDF');
+  if (ext === 'png' && !hasMagic(data, PNG_MAGIC)) throw new UploadError('Invalid file content');
+  if ((ext === 'jpg' || ext === 'jpeg') && !hasMagic(data, JPEG_MAGIC)) throw new UploadError('Invalid file content');
+  if (ext === 'docx' && !hasMagic(data, DOCX_MAGIC)) throw new UploadError('Invalid file content');
+  if ((ext === 'txt' || ext === 'md') && !isUtf8Text(data)) throw new UploadError('Invalid file content');
 
   const documents = join(root, 'documents');
   const dir = join(documents, kind);

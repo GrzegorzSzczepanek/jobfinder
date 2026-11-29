@@ -3,14 +3,18 @@
 //   node scripts/companies.mjs install [--pages] [--dry-run]
 // install: links the extra providers and adds the saved boards to career-ops/portals.yml.
 // --pages: also adds career pages without a known system (rendered in a browser on every scan, slower).
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, symlinkSync, appendFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, symlinkSync, appendFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { boardFromAts, mergeBoards } from '../ext/companies/portals.mjs';
+import { corePath } from './core-path.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE = join(ROOT, 'career-ops');
-const PROVIDERS = ['traffit', 'erecruiter', 'peopleforce', 'careers-page'];
+const CORE = corePath(ROOT);
+const PROVIDERS = readdirSync(join(ROOT, 'ext', 'providers'))
+  .filter((file) => file.endsWith('.mjs') && !file.endsWith('.test.mjs'))
+  .map((file) => file.slice(0, -'.mjs'.length))
+  .sort();
 
 export function boardsFrom(saved, companies, { pages = false, known = new Set() } = {}) {
   const boards = [...saved];

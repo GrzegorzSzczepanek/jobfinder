@@ -1,27 +1,8 @@
 import { isIP } from 'node:net';
 import { pathToFileURL } from 'node:url';
+import { ATS_DOMAINS } from './ats-domains.mjs';
 
 const MAX_FETCHES = 6;
-
-const ATS_DOMAINS = [
-  ['traffit.com', 'traffit'],
-  ['erecruiter.pl', 'erecruiter'],
-  ['recruitee.com', 'recruitee'],
-  ['teamtailor.com', 'teamtailor'],
-  ['greenhouse.io', 'greenhouse'],
-  ['lever.co', 'lever'],
-  ['workable.com', 'workable'],
-  ['smartrecruiters.com', 'smartrecruiters'],
-  ['ashbyhq.com', 'ashby'],
-  ['breezy.hr', 'breezy'],
-  ['bamboohr.com', 'bamboohr'],
-  ['personio.com', 'personio'],
-  ['personio.de', 'personio'],
-  ['elevato.net', 'elevato'],
-  ['peopleforce.io', 'peopleforce'],
-  ['recruitify.ai', 'recruitify'],
-  ['myworkdayjobs.com', 'workday'],
-];
 
 const CAREERS_RE = /kariera|career|praca|jobs|join-?us|dolacz|dołącz/i;
 
@@ -217,34 +198,21 @@ export async function findJobs(siteUrl, { fetchText }) {
   processPage(startHref, startHtml);
 
   const links = collectCareersLinks(startHref, startHtml, baseHost, startHref);
+  const candidates = links.length > 0
+    ? links
+    : ['/kariera', '/careers'].map((path) => new URL(path, start).href);
 
-  if (links.length > 0) {
-    for (const link of links) {
-      if (fetches >= MAX_FETCHES) break;
-      let html;
-      fetches++;
-      try {
-        html = await fetchText(link);
-      } catch {
-        continue;
-      }
-      processPage(link, html);
-      careersUrls.push(link);
+  for (const target of candidates) {
+    if (fetches >= MAX_FETCHES) break;
+    let html;
+    fetches++;
+    try {
+      html = await fetchText(target);
+    } catch {
+      continue;
     }
-  } else {
-    for (const path of ['/kariera', '/careers']) {
-      if (fetches >= MAX_FETCHES) break;
-      const target = new URL(path, start).href;
-      let html;
-      fetches++;
-      try {
-        html = await fetchText(target);
-      } catch {
-        continue;
-      }
-      processPage(target, html);
-      careersUrls.push(target);
-    }
+    processPage(target, html);
+    careersUrls.push(target);
   }
 
   return { careersUrls, ats, jobs };
@@ -252,6 +220,7 @@ export async function findJobs(siteUrl, { fetchText }) {
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 15000;
+const MAX_REDIRECTS = 5;
 
 async function readCappedBody(res) {
   if (!res.body) return '';
@@ -284,7 +253,7 @@ async function cliFetchText(startUrl) {
   const baseHost = origin.hostname.toLowerCase().replace(/^www\./, '');
   let current = origin.href;
 
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < MAX_REDIRECTS; attempt++) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     try {

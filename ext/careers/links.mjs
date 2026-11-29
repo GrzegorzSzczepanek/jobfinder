@@ -1,3 +1,5 @@
+import { RECRUITMENT_HOSTS } from './ats-domains.mjs';
+
 const ROLE_WORDS = [
   'developer',
   'engineer',
@@ -27,26 +29,6 @@ const ROLE_WORDS = [
 ];
 
 const ROLE_RE = new RegExp(`(?<!\\p{L})(?:${ROLE_WORDS.join('|')})(?!\\p{L})`, 'iu');
-
-const RECRUITMENT_HOSTS = [
-  'traffit.com',
-  'erecruiter.pl',
-  'recruitee.com',
-  'teamtailor.com',
-  'greenhouse.io',
-  'lever.co',
-  'workable.com',
-  'smartrecruiters.com',
-  'ashbyhq.com',
-  'breezy.hr',
-  'bamboohr.com',
-  'personio.com',
-  'personio.de',
-  'elevato.net',
-  'peopleforce.io',
-  'recruitify.ai',
-  'myworkdayjobs.com',
-];
 
 const MARKETING_PATHS = [
   '/blog',

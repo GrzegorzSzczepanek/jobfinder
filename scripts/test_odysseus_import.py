@@ -63,6 +63,14 @@ class PureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.set_env(env, {"DEEPSEEK_API_KEY": "abc12345\nEVIL=1"})
 
+    def test_node_missing_raises_clear_error(self):
+        with mock.patch.object(m.shutil, "which", return_value=None), \
+                mock.patch.object(m.subprocess, "run") as run:
+            with self.assertRaises(RuntimeError) as ctx:
+                m.node("linkedin-watch.mjs")
+        self.assertIn("node", str(ctx.exception).lower())
+        run.assert_not_called()
+
 
 class FakeImap:
     def __init__(self, messages):
