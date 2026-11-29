@@ -38,6 +38,22 @@ test('optional fields: no experience, salary given', () => {
   assert.equal(a.compensation.target_range, '8000-10000');
 });
 
+test('timezone and currency default when absent or blank', () => {
+  assert.equal(buildAnswers(form).location.timezone, 'Europe/Warsaw');
+  assert.equal(buildAnswers(form).compensation.currency, 'PLN');
+  const blank = buildAnswers({ ...form, timezone: '', currency: '   ' });
+  assert.equal(blank.location.timezone, 'Europe/Warsaw');
+  assert.equal(blank.compensation.currency, 'PLN');
+});
+
+test('timezone and currency overrides are used when provided', () => {
+  const a = buildAnswers({ ...form, timezone: 'Europe/Berlin', currency: 'EUR' });
+  assert.equal(a.location.timezone, 'Europe/Berlin');
+  assert.equal(a.compensation.currency, 'EUR');
+  assert.throws(() => buildAnswers({ ...form, timezone: 'x'.repeat(41) }), /timezone/);
+  assert.throws(() => buildAnswers({ ...form, currency: 'x'.repeat(41) }), /currency/);
+});
+
 test('validation names the bad field', () => {
   for (const [field, value] of [['full_name', ' '], ['email', 'nope'], ['city', ''], ['country', ''], ['roles', ' , '], ['levels', []], ['levels', ['boss']], ['years_of_experience', '-1'], ['years_of_experience', 'abc']]) {
     assert.throws(() => buildAnswers({ ...form, [field]: value }), new RegExp(field), `${field}=${value}`);
