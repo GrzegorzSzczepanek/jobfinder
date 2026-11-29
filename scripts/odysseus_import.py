@@ -15,6 +15,7 @@ import imaplib
 import json
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -24,6 +25,9 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 CAREER_OPS = Path(__file__).resolve().parent.parent / "career-ops"
+IMAP_TIMEOUT = 60
+MAX_MESSAGE_BYTES = 2_000_000
+MAX_REPLY_TEXT = 20_000
 KEY_HOSTS = {"api.deepseek.com": "DEEPSEEK_API_KEY", "api.moonshot.ai": "MOONSHOT_API_KEY"}
 LINKEDIN_ALERTS = {"jobalerts-noreply@linkedin.com", "jobs-noreply@linkedin.com", "jobs-listings@linkedin.com"}
 # Job board domain -> what the path of a single offer looks like.
@@ -162,50 +166,81 @@ class Odysseus:
 
 
 def node(*args):
-    subprocess.run(["node", *args], cwd=CAREER_OPS, check=True)
+    executable = shutil.which("node")
+    if not executable:
+        raise RuntimeError("Node.js executable 'node' was not found on PATH; install Node.js or add it to PATH")
+    subprocess.run([executable, *args], cwd=CAREER_OPS, check=True)
+
+
+def _load_seen(state_file):
+    return set(json.loads(state_file.read_text())) if state_file.exists() else set()
+
+
+def _save_seen(state_file, seen):
+    write_private(state_file, json.dumps(sorted(seen)))
+
+
+def _classify_message(uid, message, seen):
+    """Return (sender, kind, key) or None when the message should be skipped."""
+    sender = email.utils.parseaddr(str(message.get("From", "")))[1]
+    kind = classify(sender)
+    key = str(message.get("Message-ID") or f"uid-{uid.decode()}")
+    if not kind or key in seen:
+        return None
+    return sender, kind, key
+
+
+def _route_message(kind, uid, sender, message, raw, alerts, offers, replies):
+    """File a classified message; return whether a board mail had no offer links."""
+    if kind == "linkedin":
+        alerts.append((uid.decode(), raw))
+    elif kind == "board":
+        found = offer_links(body(message, "html"))
+        offers += found
+        return not found
+    else:
+        text = body(message, "plain") or re.sub(r"<[^>]+>", " ", body(message, "html"))
+        subject = " ".join(str(message.get("Subject", "")).split())
+        replies.append((sender, subject, text[:MAX_REPLY_TEXT]))
+    return False
+
+
+def _collect_mail(imap, since, seen):
+    offers, replies, alerts, no_links, rejected = [], [], [], 0, 0
+    ids = []
+    for domain in ["linkedin.com", *BOARDS, *ATS]:
+        _, data = imap.uid("search", "SINCE", since, "FROM", f'"{domain}"')
+        ids += data[0].split()
+    for uid in dict.fromkeys(ids):
+        _, data = imap.uid("fetch", uid, "(RFC822.SIZE)")
+        size = re.search(rb"RFC822\.SIZE (\d+)", data[0])
+        if not size or int(size.group(1)) > MAX_MESSAGE_BYTES:
+            continue
+        _, data = imap.uid("fetch", uid, "(BODY.PEEK[])")
+        raw = data[0][1]
+        message = email.message_from_bytes(raw, policy=policy.default)
+        classified = _classify_message(uid, message, seen)
+        if not classified:
+            continue
+        sender, kind, key = classified
+        if not authentic(message):
+            rejected += 1
+            continue
+        seen.add(key)
+        no_links += _route_message(kind, uid, sender, message, raw, alerts, offers, replies)
+    return offers, replies, alerts, no_links, rejected
 
 
 def sync_mail(source, days, dry_run):
     state_file = CAREER_OPS / "data" / "mail-state.json"
-    seen = set(json.loads(state_file.read_text())) if state_file.exists() else set()
+    seen = _load_seen(state_file)
     since = (dt.date.today() - dt.timedelta(days=days)).strftime("%d-%b-%Y")
     host, port, user, password = source.mailbox()
-    offers, replies, alerts, no_links, rejected = [], [], [], 0, 0
 
-    with imaplib.IMAP4_SSL(host, port, timeout=60) as imap:
+    with imaplib.IMAP4_SSL(host, port, timeout=IMAP_TIMEOUT) as imap:
         imap.login(user, password)
         imap.select("INBOX", readonly=True)
-        ids = []
-        for domain in ["linkedin.com", *BOARDS, *ATS]:
-            _, data = imap.uid("search", "SINCE", since, "FROM", f'"{domain}"')
-            ids += data[0].split()
-        for uid in dict.fromkeys(ids):
-            _, data = imap.uid("fetch", uid, "(RFC822.SIZE)")
-            size = re.search(rb"RFC822\.SIZE (\d+)", data[0])
-            if not size or int(size.group(1)) > 2_000_000:
-                continue
-            _, data = imap.uid("fetch", uid, "(BODY.PEEK[])")
-            raw = data[0][1]
-            message = email.message_from_bytes(raw, policy=policy.default)
-            sender = email.utils.parseaddr(str(message.get("From", "")))[1]
-            kind = classify(sender)
-            key = str(message.get("Message-ID") or f"uid-{uid.decode()}")
-            if not kind or key in seen:
-                continue
-            if not authentic(message):
-                rejected += 1
-                continue
-            seen.add(key)
-            if kind == "linkedin":
-                alerts.append((uid.decode(), raw))
-            elif kind == "board":
-                found = offer_links(body(message, "html"))
-                offers += found
-                no_links += not found
-            else:
-                text = body(message, "plain") or re.sub(r"<[^>]+>", " ", body(message, "html"))
-                subject = " ".join(str(message.get("Subject", "")).split())
-                replies.append((sender, subject, text[:20000]))
+        offers, replies, alerts, no_links, rejected = _collect_mail(imap, since, seen)
 
     print(f"alerty LinkedIn: {len(alerts)}, linki z portali: {len(offers)}, maile z systemów rekrutacyjnych: {len(replies)}")
     print(f"maile z portali bez bezpośrednich linków: {no_links}, odrzucone (brak DMARC): {rejected}")
@@ -232,7 +267,7 @@ def sync_mail(source, days, dry_run):
             mail.write_text(f"Subject: {subject}\nFrom: {sender}\n\n{text}")
             node("paste-reply.mjs", "--file", str(mail))
     # Saved last, so a failed import is retried on the next run.
-    write_private(state_file, json.dumps(sorted(seen)))
+    _save_seen(state_file, seen)
 
 
 def main():
