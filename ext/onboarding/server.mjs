@@ -33,6 +33,10 @@ class HttpError extends Error {
   }
 }
 
+function logError(e) {
+  console.error(`${e?.name}: ${e?.code ?? ''} ${String(e?.message).slice(0, 200)}`);
+}
+
 /** Basename of a client-supplied name, never longer than 100 chars. */
 function safeName(name) {
   const base = String(name ?? '').split(/[\\/]/).pop() ?? '';
@@ -163,20 +167,21 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
   };
 
   const server = createServer(async (req, res) => {
+    const nonce = randomBytes(16).toString('base64');
     const reply = (status, type, body) => {
       res.writeHead(status, {
         'content-type': type,
         'cache-control': 'no-store',
         'x-content-type-options': 'nosniff',
         'referrer-policy': 'no-referrer',
-        'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'",
+        'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,
       });
       res.end(body);
     };
     const json = (status, body) => reply(status, 'application/json; charset=utf-8', JSON.stringify(body));
     try {
       const url = authorize(req);
-      if (req.method === 'GET' && url.pathname === '/') return reply(200, 'text/html; charset=utf-8', page);
+      if (req.method === 'GET' && url.pathname === '/') return reply(200, 'text/html; charset=utf-8', page.replaceAll('__CSP_NONCE__', nonce));
       if (url.pathname === '/api/upload') {
         const data = await readBody(req, MAX_SIZE);
         const name = safeName(url.searchParams.get('name'));
@@ -189,7 +194,7 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
             return json(200, { ok: true, path: 'resume.tex' });
           }
           if (e instanceof UploadError) throw new HttpError(400, `Nie zapisano pliku ${name}: ${e.message}`);
-          console.error(e);
+          logError(e);
           throw new HttpError(400, `Nie zapisano pliku ${name}: nie udało się zapisać pliku`);
         }
       }
@@ -212,7 +217,7 @@ export function createSetupServer({ core = DEFAULT_CORE, root = core } = {}) {
       }
       throw new HttpError(404, 'Nie znaleziono');
     } catch (e) {
-      if (!(e instanceof HttpError)) console.error(e);
+      if (!(e instanceof HttpError)) logError(e);
       return json(e.status ?? 500, { error: e instanceof HttpError ? e.message : 'Błąd serwera, szczegóły w terminalu' });
     }
   });

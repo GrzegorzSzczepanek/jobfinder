@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyTailoring } from './tailor.mjs';
+import { applyTailoring, TEMPLATE } from './tailor.mjs';
 
 const tex = readFileSync(new URL('../fixtures/resume.sample.tex', import.meta.url), 'utf8');
 const has = (s, part) => assert.ok(s.includes(part), `missing: ${part}`);
@@ -76,6 +76,40 @@ test('an added project needs name, an https url without TeX characters, and bull
   for (const bad of [{ name: '' }, { url: 'javascript:1' }, { url: 'https://x.pl/}\\input{y' }, { bullets: [] }]) {
     assert.throws(() => applyTailoring(tex, { projects: [{ ...ok, ...bad }] }), /project/i, JSON.stringify(bad));
   }
+});
+
+test('TEMPLATE exposes the default section names and separator', () => {
+  assert.deepEqual(TEMPLATE, {
+    profile: 'Profile',
+    skills: 'Technical Skills',
+    projects: 'Selected Projects',
+    separator: '\\vspace{2pt}',
+  });
+});
+
+test('a resume with renamed sections is tailored when options.template is given', () => {
+  const renamed = tex
+    .replace('\\section{Profile}', '\\section{About}')
+    .replace('\\section{Technical Skills}', '\\section{Skills}')
+    .replace('\\section{Selected Projects}', '\\section{Work}');
+  const out = applyTailoring(
+    renamed,
+    { profile: 'Renamed **profile**.', skills: { Programming: 'Rust' }, projects: ['Gamma Study', 'Alpha'] },
+    { template: { profile: 'About', skills: 'Skills', projects: 'Work', separator: '\\vspace{4pt}' } }
+  );
+  has(out, '\\section{About}\nRenamed \\textbf{profile}.\n');
+  has(out, '\\textbf{Programming:}\nRust\\\\');
+  assert.ok(out.indexOf('Gamma bullet') < out.indexOf('Alpha bullet'));
+  assert.ok(!out.includes('Beta bullet'));
+  has(out, '\\vspace{4pt}');
+  assert.ok(!out.includes('\\vspace{2pt}'));
+});
+
+test('the default template is unchanged without options.template', () => {
+  const out = applyTailoring(tex, { profile: 'Plain.', projects: ['Gamma Study', 'Alpha'] });
+  has(out, '\\section{Profile}\nPlain.\n');
+  has(out, '\\vspace{2pt}');
+  assert.ok(!out.includes('\\vspace{4pt}'));
 });
 
 test('a skill value spanning several lines is replaced whole', () => {

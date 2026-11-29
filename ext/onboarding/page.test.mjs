@@ -25,3 +25,11 @@ test('talks to the local API with the CSRF token', () => {
   assert.ok(html.includes('__CSRF_TOKEN__'));
   for (const part of ["'/api/upload'", "'/api/setup'", "'/api/scan'", "'x-csrf-token'"]) assert.ok(html.includes(part) || html.includes(part.replaceAll("'", '"')), part);
 });
+
+test('builds the CSRF header in exactly one place', () => {
+  const script = html.match(/<script\b[^>]*>([\s\S]*?)<\/script>/i)[1];
+  assert.equal((script.match(/x-csrf-token/gi) || []).length, 1);
+  const helper = script.match(/function authHeaders\([\s\S]*?\n  \}/);
+  assert.ok(helper, 'authHeaders helper exists');
+  assert.match(helper[0], /x-csrf-token/i);
+});
