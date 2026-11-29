@@ -1,0 +1,610 @@
+[
+ {
+  "name": ".intent",
+  "careers_url": "https://intent.recruitee.com"
+ },
+ {
+  "name": "1dea",
+  "careers_url": "https://1dea.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "4IT Solutions",
+  "careers_url": "https://4itsolutions.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Addepto",
+  "careers_url": "https://addepto.recruitee.com"
+ },
+ {
+  "name": "AgroAplikacje",
+  "careers_url": "https://agroaplikacje.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "airSlate",
+  "careers_url": "https://jobs.lever.co/airslate",
+  "provider": "lever"
+ },
+ {
+  "name": "Antal Sp. z o.o.",
+  "careers_url": "https://antalpl.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Anyone AI",
+  "careers_url": "https://jobs.ashbyhq.com/anyone-ai"
+ },
+ {
+  "name": "Aplitt",
+  "careers_url": "https://aplitt.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "apreel",
+  "careers_url": "https://apreel.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Asana",
+  "careers_url": "https://job-boards.greenhouse.io/asana"
+ },
+ {
+  "name": "AUCTANE Poland",
+  "careers_url": "https://job-boards.greenhouse.io/auctanepoland",
+  "provider": "greenhouse"
+ },
+ {
+  "name": "Autopay S.A.",
+  "careers_url": "https://autopay.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Avenga",
+  "careers_url": "https://career.avenga.com",
+  "provider": "teamtailor"
+ },
+ {
+  "name": "Axence Sp. z o.o. Sp. j.",
+  "careers_url": "https://axence.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "AXOS GROUP SP. Z O.O",
+  "careers_url": "https://axosgroup.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Be in IT to butikowa firma rekrutacyjna IT.",
+  "careers_url": "https://beinit.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Big Blue Marble",
+  "careers_url": "https://bigbluemarble.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Bluebinary.io",
+  "careers_url": "https://bluebinary.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Boldare",
+  "careers_url": "https://boldare.breezy.hr"
+ },
+ {
+  "name": "Bosch (smartrecruiters)",
+  "careers_url": "https://careers.smartrecruiters.com/BoschGroup",
+  "provider": "smartrecruiters"
+ },
+ {
+  "name": "BPX S.A.",
+  "careers_url": "https://bpxsa.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "CDQ",
+  "careers_url": "https://cdq-ag.jobs.personio.de",
+  "provider": "personio"
+ },
+ {
+  "name": "Centra",
+  "careers_url": "https://centra.teamtailor.com",
+  "provider": "teamtailor"
+ },
+ {
+  "name": "cerebre",
+  "careers_url": "https://cerebre.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "CLOUDFIDE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "careers_url": "https://cloudfide.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Clurgo",
+  "careers_url": "https://clurgo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "co.brick Talents",
+  "careers_url": "https://cobrick.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "CodeTwo",
+  "careers_url": "https://codetwo.recruitee.com"
+ },
+ {
+  "name": "Commerce Solutions S.A.",
+  "careers_url": "https://commercesolutions.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "commerce-ui",
+  "careers_url": "https://commerceui.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Convista Polska Sp. z o. o.",
+  "careers_url": "https://convistapoland.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "CreatorIQ",
+  "careers_url": "https://jobs.ashbyhq.com/creatoriq"
+ },
+ {
+  "name": "Datumo",
+  "careers_url": "https://datumo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Devapo",
+  "careers_url": "https://devapo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Deviniti",
+  "careers_url": "https://deviniti.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Divante",
+  "careers_url": "https://divante.jobs.personio.com",
+  "provider": "personio"
+ },
+ {
+  "name": "Dolby",
+  "careers_url": "https://careers.dolby.com",
+  "provider": "successfactors"
+ },
+ {
+  "name": "eConsulting Sp. z o.o.",
+  "careers_url": "https://econsulting.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "EcoVadis",
+  "careers_url": "https://careers.smartrecruiters.com/ecovadis"
+ },
+ {
+  "name": "ENEA Centrum Sp. z o.o.",
+  "careers_url": "https://enea.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "ERLI S.A.",
+  "careers_url": "https://erli.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Flying Bisons",
+  "careers_url": "https://flyingbisons.recruitee.com",
+  "provider": "recruitee"
+ },
+ {
+  "name": "FOODCARE",
+  "careers_url": "https://foodcare.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "From Poland With Dev",
+  "careers_url": "https://frompolandwithdev.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Gcore",
+  "careers_url": "https://careers.smartrecruiters.com/gcore"
+ },
+ {
+  "name": "GOG Sp. z o.o.",
+  "careers_url": "https://gogcom.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Grape Up",
+  "careers_url": "https://grapeup.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Group One Media",
+  "careers_url": "https://groupone.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Holisticon Connect",
+  "careers_url": "https://holisticon.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Holisticon Insight",
+  "careers_url": "https://holisticoninsight.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "in4ge sp. z o.o.",
+  "careers_url": "https://in4ge.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Incubly",
+  "careers_url": "https://incubly.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Infinite Services",
+  "careers_url": "https://infiniteservices.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Innocap",
+  "careers_url": "https://innocap.wd10.myworkdayjobs.com/Innocap-External-Career-Site",
+  "provider": "workday"
+ },
+ {
+  "name": "InPost",
+  "careers_url": "https://careers.smartrecruiters.com/inpost"
+ },
+ {
+  "name": "InsERT",
+  "careers_url": "https://insert.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Integral Solutions",
+  "careers_url": "https://integralsolutions.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Iteo",
+  "careers_url": "https://iteo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "ITLT",
+  "careers_url": "https://itlt.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "ITSG",
+  "careers_url": "https://itsg.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Jakdojade (City-nav Sp. z o.o.)",
+  "careers_url": "https://jakdojade.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "JellyLabs Tech",
+  "careers_url": "https://jellylabs.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Jit Team",
+  "careers_url": "https://jit.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Jutro Medical",
+  "careers_url": "https://jutromedical.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "KEMPURI",
+  "careers_url": "https://kempuri.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "KODLAND",
+  "careers_url": "https://kodland.recruitee.com"
+ },
+ {
+  "name": "KUBO",
+  "careers_url": "https://kubo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "KUCHNIA VIKINGA",
+  "careers_url": "https://kuchniavikinga.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Kyotu Technology",
+  "careers_url": "https://kyotutechnology.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Lumicode Sp. z o.o. (Pentacomp Group)",
+  "careers_url": "https://lumicode.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Mobile Vikings",
+  "careers_url": "https://mobilevikings.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Momentum",
+  "careers_url": "https://momentum.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Neontri",
+  "careers_url": "https://neontri.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Netguru",
+  "careers_url": "https://apply.workable.com/netguru",
+  "provider": "workable"
+ },
+ {
+  "name": "Nexio Management",
+  "careers_url": "https://nexio.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Next Technology Professionals",
+  "careers_url": "https://nexttechnology.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Nice To Fit You",
+  "careers_url": "https://nicetofityou.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Open Loyalty",
+  "careers_url": "https://openloyalty.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Opera",
+  "careers_url": "https://jobs.opera.com",
+  "provider": "teamtailor"
+ },
+ {
+  "name": "Optiveum",
+  "careers_url": "https://career.optiveum.com",
+  "provider": "teamtailor"
+ },
+ {
+  "name": "Oscilar",
+  "careers_url": "https://jobs.ashbyhq.com/oscilar",
+  "provider": "ashby"
+ },
+ {
+  "name": "Pekao CoNext",
+  "careers_url": "https://pekaoconext.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Pekao CoNext (Traffit)",
+  "careers_url": "https://pekaodirect.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "PEOPLEMORE P.S.A.",
+  "careers_url": "https://peoplemorepl.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Pirxey",
+  "careers_url": "https://pirxey.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Plenti",
+  "careers_url": "https://plenti.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Polcode",
+  "careers_url": "https://polcode.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Pragmatike",
+  "careers_url": "https://jobs.ashbyhq.com/pragmatike"
+ },
+ {
+  "name": "Primaris Services Sp. z o.o.",
+  "careers_url": "https://primaris.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Proexe",
+  "careers_url": "https://proexe-eu.breezy.hr",
+  "provider": "breezy"
+ },
+ {
+  "name": "Publink",
+  "careers_url": "https://publink.recruitee.com"
+ },
+ {
+  "name": "Qiagen",
+  "careers_url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN",
+  "provider": "workday"
+ },
+ {
+  "name": "RedStone",
+  "careers_url": "https://redstone.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Reedsy",
+  "careers_url": "https://jobs.ashbyhq.com/reedsy"
+ },
+ {
+  "name": "RemoDevs",
+  "careers_url": "https://remodevs.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "RITS",
+  "careers_url": "https://rits.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Rublon",
+  "careers_url": "https://rublon.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Samsung R&D Institute Poland",
+  "careers_url": "https://samsungrd.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Scalo",
+  "careers_url": "https://scalo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Shelf",
+  "careers_url": "https://jobs.ashbyhq.com/shelf"
+ },
+ {
+  "name": "Sigmoidal AI",
+  "careers_url": "https://sigmoidal.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Simplicity Sp. z o.o.",
+  "careers_url": "https://simplicitykariera.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "SmartLunch",
+  "careers_url": "https://smartlunchsmart.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Snowflake",
+  "careers_url": "https://jobs.ashbyhq.com/snowflake"
+ },
+ {
+  "name": "SoftBlue (InTechHouse)",
+  "careers_url": "https://softbluesa.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Sportradar",
+  "careers_url": "https://sportradar.breezy.hr"
+ },
+ {
+  "name": "STX Next",
+  "careers_url": "https://stxnext.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Tapptic Poland",
+  "careers_url": "https://tapptic.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "TechTorch",
+  "careers_url": "https://jobs.ashbyhq.com/techtorch"
+ },
+ {
+  "name": "The Software House",
+  "careers_url": "https://tsh.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "thyssenkruppgroupservices",
+  "careers_url": "https://thyssenkruppgroupservices.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Trans.eu Group SA",
+  "careers_url": "https://trans.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Transition Technologies MS",
+  "careers_url": "https://ttms.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "TSMG",
+  "careers_url": "https://jobs.lever.co/tsmg"
+ },
+ {
+  "name": "Tylko",
+  "careers_url": "https://tylko.recruitee.com"
+ },
+ {
+  "name": "Upside",
+  "careers_url": "https://upside.recruitee.com"
+ },
+ {
+  "name": "Vercom S.A.",
+  "careers_url": "https://vercom.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "VM.PL",
+  "careers_url": "https://vmplspzoo.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "VSTORM",
+  "careers_url": "https://vstorm.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Warsaw Hub @ Helvetia Baloise Group",
+  "careers_url": "https://baloisesolutionhub.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Winged IT",
+  "careers_url": "https://wingedit.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "xBerry",
+  "careers_url": "https://xberry.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "YES Biżuteria S.A.",
+  "careers_url": "https://yes.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "YourITeams",
+  "careers_url": "https://youriteams.traffit.com/career",
+  "provider": "traffit"
+ },
+ {
+  "name": "Zowie",
+  "careers_url": "https://jobs.ashbyhq.com/zowie"
+ }
+]

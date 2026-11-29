@@ -1,0 +1,2347 @@
+[
+ {
+  "name": "\"OK-MOTO\" SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "website": "https://okmoto.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "3mdeb",
+  "website": "https://www.3mdeb.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.3mdeb.com/careers/",
+   "https://3mdeb.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Acaisoft",
+  "website": "https://www.acaisoft.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://www.acaisoft.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://system.erecruiter.pl/FormTemplates/RecruitmentForm.aspx?WebID=f7c8d533935e4fa8b0a762b3e3e10963"
+   }
+  ]
+ },
+ {
+  "name": "Accenture",
+  "website": "https://www.accenture.com/pl-pl",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://www.accenture.com/pl-pl/careers",
+   "https://www.accenture.com/pl-pl/careers/jobsearch",
+   "https://www.accenture.com/pl-pl/careers/explore-careers/career-areas",
+   "https://www.accenture.com/pl-pl/careers/life-at-accenture/working-here",
+   "https://www.accenture.com/pl-pl/careers/local/benefits"
+  ],
+  "ats": [
+   {
+    "vendor": "workday",
+    "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/userHome"
+   }
+  ]
+ },
+ {
+  "name": "act digital",
+  "website": "https://actdigital.com/pt/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "ActiveNow",
+  "website": "https://activenow.io/",
+  "source": "guess",
+  "careersUrls": [
+   "https://activenow.io/praca/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Addepto",
+  "website": "https://addepto.com/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://addepto.com/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "recruitee",
+    "url": "https://addepto.recruitee.com/o/send-us-your-cv"
+   }
+  ]
+ },
+ {
+  "name": "adshero",
+  "website": "https://adshero.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://adshero.com/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Adsystem sp. z o.o.",
+  "website": "https://adsystem.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://career.adsystem.pl/"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://system.erecruiter.pl/FormTemplates/RecruitmentForm.aspx?WebID=eafaaf028b5e4ecda2195a59f487ddf3"
+   }
+  ]
+ },
+ {
+  "name": "airSlate",
+  "website": "https://www.airslate.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.airslate.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "lever",
+    "url": "https://jobs.lever.co/airslate"
+   }
+  ]
+ },
+ {
+  "name": "Altimetrik Poland",
+  "website": "https://www.altimetrik.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.altimetrik.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "amdocs",
+  "website": "https://www.amdocs.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.amdocs.com/careers/home",
+   "https://jobs.amdocs.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "AmRest Sp. z o.o.",
+  "website": "https://www.amrest.eu/pl",
+  "source": "justjoin",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Andersen",
+  "website": "https://andersen.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://careers.andersen.com/jobs",
+   "https://andersen.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "andersenlab",
+  "website": "https://www.andersenlab.com",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Angry Nerds",
+  "website": "https://angrynerds.co/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://angrynerds.co/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://angrynerds.traffit.com/public/form/a/dmlZPQ=="
+   }
+  ]
+ },
+ {
+  "name": "appunite",
+  "website": "https://www.appunite.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://jobs.appunite.com/"
+  ],
+  "ats": [
+   {
+    "vendor": "recruitee",
+    "url": "https://recruitee.com/"
+   }
+  ]
+ },
+ {
+  "name": "apreel",
+  "website": "https://apreel.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://apreel.com/career",
+   "https://apreel.com/career/",
+   "https://apreel.com/,%20https://apreel.com/career/,"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Arcanys",
+  "website": "https://www.arcanys.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.arcanys.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "ARES SHIELD AI SPÓŁKA AKCYJNA",
+  "website": "https://aresshield.ai/",
+  "source": "justjoin",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "atlasair",
+  "website": "https://www.atlasair.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.atlasair.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "AUCTANE Poland",
+  "website": "https://amazingauctane.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://amazingauctane.com/oferty-pracy/"
+  ],
+  "ats": [
+   {
+    "vendor": "greenhouse",
+    "url": "https://boards.greenhouse.io/auctanepoland"
+   }
+  ]
+ },
+ {
+  "name": "avenga",
+  "website": "https://www.avenga.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://career.avenga.com/"
+  ],
+  "ats": [
+   {
+    "vendor": "teamtailor",
+    "url": "https://www.teamtailor.com/?utm_campaign=poweredby&amp;utm_content=career.avenga.com&amp;utm_medium=referral&amp;utm_source=career-site"
+   }
+  ]
+ },
+ {
+  "name": "Axabee",
+  "website": "https://www.axabee.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.axabee.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://system.erecruiter.pl/FormTemplates/RecruitmentForm.aspx?WebID=a2ecc609efea41fdb7b6f39a578154b8"
+   }
+  ]
+ },
+ {
+  "name": "Bank Millennium",
+  "website": "https://www.bankmillennium.pl/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.bankmillennium.pl/o-banku/kariera"
+  ],
+  "ats": []
+ },
+ {
+  "name": "BEST S.A.",
+  "website": "https://bestweb.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Bidfood Farutex",
+  "website": "https://www.bidfood.pl/kariera",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://www.bidfood.pl/wspolpraca"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Billennium",
+  "website": "https://billennium.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://billennium.com/career/how-to-join/",
+   "https://billennium.com/career/",
+   "https://billennium.com/career/billennium-squad/",
+   "https://billennium.com/jobs/",
+   "https://billennium.com/jobs"
+  ],
+  "ats": []
+ },
+ {
+  "name": "BlueSoft",
+  "website": "https://bluesoft.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://bluesoft.com/careers",
+   "https://bluesoft.com/careers/job-offers"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://system.erecruiter.pl/FormTemplates/RecruitmentForm.aspx?WebID=c780356ea60347d4b89a9e40889d3ba3"
+   }
+  ]
+ },
+ {
+  "name": "bny",
+  "website": "https://www.bny.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.bny.com/corporate/global/en/about-us/careers/work-with-us.html",
+   "https://www.bny.com/corporate/global/en/about-us/careers/students.html",
+   "https://www.bny.com/corporate/global/en/about-us/careers/experienced-professionals.html"
+  ],
+  "ats": []
+ },
+ {
+  "name": "bosch",
+  "website": "https://www.bosch.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.bosch.pl/kariera/",
+   "https://www.bosch.pl/kariera/oferty-pracy/",
+   "https://www.bosch.pl/kariera/oferty-pracy/program-rekomendacji-dla-alumni/",
+   "https://www.bosch.pl/kariera/dlaczego-bosch/",
+   "https://www.bosch.pl/kariera/dlaczego-bosch/wspolpraca-i-przywodztwo/"
+  ],
+  "ats": [
+   {
+    "vendor": "smartrecruiters",
+    "url": "https://careers.smartrecruiters.com/BoschGroup/poland"
+   }
+  ]
+ },
+ {
+  "name": "BPX S.A.",
+  "website": "https://www.bpxglobal.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.bpxglobal.com/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://bpxsa.traffit.com/public/an/generateJs/"
+   }
+  ]
+ },
+ {
+  "name": "Capco Poland",
+  "website": "https://www.capco.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.capco.com/Careers/Job-Search",
+   "https://www.capco.com/Careers/entry-level-atp",
+   "https://www.capco.com/Careers/experienced-hires",
+   "https://www.capco.com/Careers/meet-our-people"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Capgemini",
+  "website": "https://www.capgemini.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.capgemini.com/careers/",
+   "https://www.capgemini.com/careers/why-join-capgemini/",
+   "https://www.capgemini.com/careers/life-at-capgemini/",
+   "https://www.capgemini.com/careers/meet-our-people/",
+   "https://www.capgemini.com/careers/career-paths/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "CDQ",
+  "website": "https://www.cdq.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.cdq.com/about/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "personio",
+    "url": "https://cdq-ag.jobs.personio.de/job/2855512"
+   }
+  ]
+ },
+ {
+  "name": "Centra",
+  "website": "https://centra.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://centra.com/kariera",
+   "https://centra.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "teamtailor",
+    "url": "https://centra.teamtailor.com/"
+   }
+  ]
+ },
+ {
+  "name": "cerebre",
+  "website": "https://www.cerebre.io/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.cerebre.io/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "CGI",
+  "website": "https://www.cgi.com/en",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.cgi.com/en/careers/career-articles",
+   "https://www.cgi.com/en/careers",
+   "https://www.cgi.com/en/careers/top-roles",
+   "https://www.cgi.com/en/careers/faq"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Ciklum",
+  "website": "https://www.ciklum.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://jobs.ciklum.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "cloudatus",
+  "website": "https://www.cloudatus.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "CLOUDFIDE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "website": "https://cloudfide.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://cloudfide.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://cloudfide.traffit.com/public/form/a/4146bd9dd0127ce6b0feebd9734d4d746d376b3d"
+   }
+  ]
+ },
+ {
+  "name": "CluePoints",
+  "website": "https://cluepoints.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://cluepoints.com/who-we-are/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Codepole",
+  "website": "https://www.codepole.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.codepole.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "CodeTalent",
+  "website": "https://codetalent.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://codetalent.pl/kariera",
+   "https://codetalent.pl/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "codibly",
+  "website": "https://www.codibly.com",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "CodiLime",
+  "website": "https://codilime.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://codilime.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "comarch",
+  "website": "https://www.comarch.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://kariera.comarch.pl/",
+   "https://www.comarch.pl/erp/aktualnosci/comarch-pay-wchodzi-z-przytupem-na-rynek-e-commerce-niskie-prowizje-i-wspolpraca-z-autopay/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "COMARCH",
+  "website": "https://www.comarch.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://career.comarch.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Compuco",
+  "website": "https://compuco.io",
+  "source": "guess",
+  "careersUrls": [
+   "https://compuco.io/company-culture"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Connectis",
+  "website": "https://www.connectis.pl/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.connectis.pl/connected-experts",
+   "https://jobs.connectis.pl/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Consid",
+  "website": "https://www.consid.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.consid.com/about/news/thirteenth-times-a-charm-consid-named-a-career-company-2027/",
+   "https://www.consid.com/career/open-positions/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Convista Polska Sp. z o. o.",
+  "website": "https://www.convista.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.convista.com/karriere/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "credit-agricole",
+  "website": "https://www.credit-agricole.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.credit-agricole.pl/kariera",
+   "https://www.credit-agricole.pl/male-i-srednie-firmy/zostan-partnerem-klubu-korzysci"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://system.erecruiter.pl/FormTemplates/RecruitmentForm.aspx?WebID=fb7284dae525438897b0ca0f81457101"
+   }
+  ]
+ },
+ {
+  "name": "Creotech Instruments S.A.",
+  "website": "http://www.creotech.pl",
+  "source": "justjoin",
+  "careersUrls": [
+   "http://www.creotech.pl/en/career"
+  ],
+  "ats": []
+ },
+ {
+  "name": "CSHARK",
+  "website": "https://www.cshark.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.cshark.com/careers/",
+   "https://www.cshark.com/careers/job-offers/",
+   "https://www.cshark.com/careers/how-we-work/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "cyber_Folks S.A.",
+  "website": "https://cyberfolks.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Cyclad",
+  "website": "https://cyclad.eu/",
+  "source": "guess",
+  "careersUrls": [
+   "https://cyclad.eu/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Cyrantos",
+  "website": "https://www.cyrantos.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Data Courage",
+  "website": "https://www.datacourage.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "DataArt",
+  "website": "https://www.dataart.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "datarabbit",
+  "website": "https://www.datarabbit.com",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Datumo",
+  "website": "https://www.datumo.io",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://www.datumo.io/career"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://datumo.traffit.com/public/form/a/1a615944b3293f498081027fe9a21fa73036453d"
+   }
+  ]
+ },
+ {
+  "name": "DCG",
+  "website": "https://dcgdomain.vercel.app/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "deepsense",
+  "website": "https://www.deepsense.ai",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.deepsense.ai/careers/",
+   "https://deepsense.ai/careers/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://deepsenseai.traffit.com/public/form/a/e41c70d94712cb458f954914f6e619834b36593d"
+   }
+  ]
+ },
+ {
+  "name": "Devapo",
+  "website": "https://www.devapo.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.devapo.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Deviniti",
+  "website": "https://deviniti.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://deviniti.com/jobs/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "devire",
+  "website": "https://www.devire.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://kariera.devire.pl/?_ga=2.168006305.1691284502.1702890513-1073745159.1698234979"
+  ],
+  "ats": []
+ },
+ {
+  "name": "divante",
+  "website": "https://www.divante.com",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": [
+   {
+    "vendor": "personio",
+    "url": "https://divante.jobs.personio.com/"
+   }
+  ]
+ },
+ {
+  "name": "dmTECH Polska",
+  "website": "https://www.dmtech.tech/pl/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Dobry Plan sp. z o.o.",
+  "website": "https://premium.pl/dobryplan.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://premium.pl/kariera",
+   "https://premium.pl/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "dolby",
+  "website": "https://www.dolby.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.dolby.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "drEryk",
+  "website": "http://www.dreryk.pl",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://dreryk.pl/kariera/",
+   "https://dreryk.pl/2024/10/23/dreryk-glownym-partnerem-technologicznym-odwoluje-nieblokuje/",
+   "http://www.dreryk.pl/kariera/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "DS STREAM",
+  "website": "https://dsstream.com/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://dsstream.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "DuckDuckGo",
+  "website": "https://duckduckgo.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://duckduckgo.com/hiring"
+  ],
+  "ats": []
+ },
+ {
+  "name": "dxc",
+  "website": "https://www.dxc.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://careers.dxc.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Egnyte Poland",
+  "website": "https://www.egnyte.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.egnyte.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "emagine Polska",
+  "website": "https://emagine.org/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "espeo",
+  "website": "https://www.espeo.eu",
+  "source": "seed",
+  "careersUrls": [
+   "https://espeo.eu/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Euroclear",
+  "website": "https://euroclear.io",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "ey",
+  "website": "https://www.ey.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.ey.com/pl_pl/careers",
+   "https://www.ey.com/pl_pl/careers/what-you-can-do-here",
+   "https://www.ey.com/pl_pl/careers/consulting",
+   "https://www.ey.com/pl_pl/careers/assurance",
+   "https://www.ey.com/pl_pl/careers/tax"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Eyzee S.A.",
+  "website": "https://eyzee.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://eyzee.com/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://form.erecruiter.pl/form/589207fcbd3d4a13ac7efd2341d014b1"
+   }
+  ]
+ },
+ {
+  "name": "Fabrity S.A.",
+  "website": "https://fabrity.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://kariera.fabrity.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Fibertide",
+  "website": "https://fibertide.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://fibertide.com/joinus/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "FinDev",
+  "website": "https://findev.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://findev.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "fingoweb",
+  "website": "https://www.fingoweb.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.fingoweb.com/job-offers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Flix",
+  "website": "https://www.flix.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Flying Bisons",
+  "website": "https://flyingbisons.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": [
+   {
+    "vendor": "recruitee",
+    "url": "https://flyingbisons.recruitee.com/"
+   }
+  ]
+ },
+ {
+  "name": "Flyps",
+  "website": "https://flyps.io",
+  "source": "guess",
+  "careersUrls": [
+   "https://flyps.io/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "teamtailor",
+    "url": "https://flyps.teamtailor.com/jobs/8658376-senior-applied-ai-engineer"
+   }
+  ]
+ },
+ {
+  "name": "fortum",
+  "website": "https://www.fortum.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.fortum.com/careers",
+   "https://jobs.fortum.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "FOTC",
+  "website": "https://fotc.com/careers/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://fotc.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Fudo Security Sp. z o.o.",
+  "website": "https://fudosecurity.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://fudosecurity.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Future Mind",
+  "website": "https://www.futuremind.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.futuremind.com/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Future Processing",
+  "website": "https://www.future-processing.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "GET IT TOGETHER Sp. z o.o.",
+  "website": "https://getittogether.pl",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": [
+   {
+    "vendor": "recruitify",
+    "url": "https://getittogether.recruitify.ai/jobs"
+   }
+  ]
+ },
+ {
+  "name": "getin",
+  "website": "https://www.getin.pl",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "globallogic",
+  "website": "https://www.globallogic.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.globallogic.com/careers/",
+   "https://www.globallogic.com/career-search-page/",
+   "https://www.globallogic.com/careers/why-globallogic/benefits/",
+   "https://www.globallogic.com/careers/why-globallogic/culture/",
+   "https://www.globallogic.com/careers/why-globallogic/learning-development/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "GoCode",
+  "website": "https://gocode.pl",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "gorrion",
+  "website": "https://www.gorrion.io",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.gorrion.io/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Grape Up",
+  "website": "https://grapeup.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://careers.grapeup.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Green Minds sp.zo.o.",
+  "website": "https://greenminds.pl",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": [
+   {
+    "vendor": "recruitify",
+    "url": "https://greenminds.recruitify.ai/jobs"
+   }
+  ]
+ },
+ {
+  "name": "Grid Dynamics",
+  "website": "https://www.griddynamics.com:443/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.griddynamics.com/careers",
+   "https://www.griddynamics.com/careers/discover-openings",
+   "https://www.griddynamics.com/careers/why-join-our-team",
+   "https://www.griddynamics.com/careers/growth-opportunities",
+   "https://www.griddynamics.com/careers/work-perks"
+  ],
+  "ats": []
+ },
+ {
+  "name": "H2B Group",
+  "website": "https://www.aftermarket.pl/domena/h2b.pl/?utm_source=market_redirect&utm_medium=organic&_track=c2cd2d990b2b666615fd60954b306a99",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Haddad Brands",
+  "website": "https://www.haddad.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.haddad.com/careers/",
+   "http://www.haddad.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "HCLTech",
+  "website": "https://www.hcltech.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.hcltech.com/career-shaper",
+   "https://careers.hcltech.com/",
+   "https://careers.hcltech.com/go/Brazil/9554855/",
+   "https://careers.hcltech.com/go/Canada/9554055/",
+   "https://careers.hcltech.com/go/Costa-Rica/9554155/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "hpe",
+  "website": "https://www.hpe.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://careers.hpe.com/us/en"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Humanit",
+  "website": "https://www.humanit.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "IBA Poland",
+  "website": "https://iba.io",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "IDEAMOTIVE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "website": "https://ideamotive.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://ideamotive.pl/kariera",
+   "https://ideamotive.pl/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "in4ge sp. z o.o.",
+  "website": "https://in4ge.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://in4ge.com/kariera/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://in4ge.traffit.com/public/an/generateJs/"
+   }
+  ]
+ },
+ {
+  "name": "infermedica",
+  "website": "https://www.infermedica.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.infermedica.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "INFOPLUS TECHNOLOGIES",
+  "website": "https://infoplustechnologies.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Innocap",
+  "website": "https://www.innocap.com/en/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://www.innocap.com/en/careers/"
+  ],
+  "ats": [
+   {
+    "vendor": "workday",
+    "url": "https://innocap.wd10.myworkdayjobs.com/en-US/Innocap-External-Career-Site"
+   }
+  ]
+ },
+ {
+  "name": "InsERT",
+  "website": "https://www.insert.com.pl/index.html",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.insert.com.pl/zostanpro/dolacz_biura_rachunkowe.html",
+   "https://www.insert.com.pl/kariera.html",
+   "https://www.insert.com.pl/kariera/oferty_pracy.html",
+   "https://www.insert.com.pl/kariera/jak_wyglada_rekrutacja.html",
+   "https://www.insert.com.pl/zostanpro/dolacz.html"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://insert.traffit.com/public/form/a/UFdFPQ=="
+   }
+  ]
+ },
+ {
+  "name": "Integral Solutions",
+  "website": "https://integralsolutions.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://integralsolutions.pl/kariera/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://integralsolutions.traffit.com/public/an/generateJs/"
+   }
+  ]
+ },
+ {
+  "name": "Inuits",
+  "website": "https://inuits.eu/",
+  "source": "guess",
+  "careersUrls": [
+   "https://inuits.eu/career"
+  ],
+  "ats": []
+ },
+ {
+  "name": "IT Factory",
+  "website": "https://itfactory.ca/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "ITDS",
+  "website": "http://www.itds.pl",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://itds.pl/it-jobs/",
+   "http://www.itds.pl/it-jobs/",
+   "https://itds.pl/news/it-jobs-warsaw-krakow-wroclaw/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "iteo",
+  "website": "https://www.iteo.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://iteo.com/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://iteo.traffit.com/career/"
+   }
+  ]
+ },
+ {
+  "name": "ITFS",
+  "website": "https://itfs.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "ITLT",
+  "website": "https://itlt.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://itlt.pl/praca"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://itlt.traffit.com/public/an/0423ab842f71a5ad3842301b200401df79703178?source=career_page"
+   }
+  ]
+ },
+ {
+  "name": "Itransition",
+  "website": "https://www.itransition.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.itransition.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Job Finder",
+  "website": "https://jobfinder.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://jobfinder.pl/oferty-pracy/?category=127",
+   "https://jobfinder.pl/jobs/dyrektor-sprzedazy-uslugi-b2b/",
+   "https://jobfinder.pl/jobs/regionalny-manager-sprzedazy-polska-polnocno-zachodnia/",
+   "https://jobfinder.pl/jobs/samodzielna-ksiegowa-2/",
+   "https://jobfinder.pl/jobs/dyrektor-ds-jakosci/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Kadromierz",
+  "website": "https://kadromierz.pl",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "KAHOOT! POLAND SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "website": "https://kahoot.com/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://kahoot.com/jobs/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "kodilla",
+  "website": "https://www.kodilla.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.kodilla.com/kariera",
+   "https://www.kodilla.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "KUBO",
+  "website": "https://kubo.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "kyndryl",
+  "website": "https://www.kyndryl.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.kyndryl.com/us/en/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "workday",
+    "url": "https://kyndryl.wd5.myworkdayjobs.com/KyndrylProfessionalCareers?q=consult"
+   }
+  ]
+ },
+ {
+  "name": "Kyotu Technology",
+  "website": "https://www.kyotutechnology.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.kyotutechnology.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Law Stream Sp. z o.o.",
+  "website": "https://votum-sa.pl/law-stream-sp-z-o-o/",
+  "source": "guess",
+  "careersUrls": [
+   "https://votum-sa.pl/kariera/",
+   "https://votum-sa.pl/kancelaria-od-sankcji-kredytu-darmowego/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "leancode",
+  "website": "https://www.leancode.co",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.leancode.co/career/senior-flutter-developer-polish",
+   "https://www.leancode.co/career/qa-automation-engineer"
+  ],
+  "ats": [
+   {
+    "vendor": "elevato",
+    "url": "https://leancode.elevato.net/en/senior-lead-flutter-developer-polish-required,ja,56?source=1009"
+   }
+  ]
+ },
+ {
+  "name": "LeverX",
+  "website": "https://leverx.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "lgensol",
+  "website": "https://www.lgensol.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://lgensol.pl/praca/",
+   "https://lgensol.pl/praca/oferty-pracy/",
+   "https://lgensol.pl/praca/wspolpraca-z-uczelniami-wyzszymi-i-szkolami-technicznymi/",
+   "https://lgensol.pl/praca/staz-dla-studentow/"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://skk.erecruiter.pl/Offer.aspx?oid=5014941&cfg=27DD32FA7D494F2EAF2218749C2969F6&ejoId=618264&ejorId=341660&comId=20133563"
+   }
+  ]
+ },
+ {
+  "name": "Limango",
+  "website": "https://www.limango.de/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Link Group",
+  "website": "https://link.com/en-pl",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "livechat",
+  "website": "https://www.livechat.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.livechat.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "lever",
+    "url": "https://jobs.lever.co/livechatinc/f5d1ce79-db42-4943-bab2-8a77434dc9be/apply"
+   }
+  ]
+ },
+ {
+  "name": "luxoft",
+  "website": "https://www.luxoft.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://career.luxoft.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "madkom",
+  "website": "https://www.madkom.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://madkom.pl/kariera/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "merixstudio",
+  "website": "https://www.merixstudio.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://careers.merixstudio.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Miquido",
+  "website": "https://www.miquido.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://careers.miquido.com/?_gl=1*1ovn3zl*_gcl_au*NjU0NzMzMTkwLjE3ODE3NzYwODA."
+  ],
+  "ats": []
+ },
+ {
+  "name": "mirumee",
+  "website": "https://www.mirumee.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://mirumee.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Mobile Vikings",
+  "website": "https://mobilevikings.be/nl/",
+  "source": "guess",
+  "careersUrls": [
+   "https://work.mobilevikings.be/job-openings/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "MODIVO PLATFORM",
+  "website": "https://modivoplatform.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://modivoplatform.com/grupa-ccc-wzmacnia-swoja-obecnosc-w-regionie-i-planuje-budowe-nowego-centrum-dystrybucyjnego-1",
+   "https://modivoplatform.com/shaquille-o-neal-odwiedzi-sklep-ccc-w-westfield-arkadia-przygotuj-sie-na-spotkanie-z-ikona-koszykowki",
+   "https://modivoplatform.com/klub-ccc-i-halfprice-club-jedno-miejsce-podwojne-korzysci-dolacz-i-korzystaj-z-najlepszych-ofert",
+   "https://modivoplatform.com/kino-swiat-nowym-partnerem-klubu-ccc-dolacz-do-inkluzywnej-modowej-spolecznosci-i-ciesz-sie-najlepsza-filmowa-rozrywka",
+   "https://modivoplatform.com/halfprice-wspiera-ruch-zero-waste"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Momentum",
+  "website": "https://www.momentum.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.momentum.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "greenhouse",
+    "url": "https://boards.greenhouse.io/embed/job_board/js?for=momentumcompany3"
+   }
+  ]
+ },
+ {
+  "name": "monterail",
+  "website": "https://www.monterail.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.monterail.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "mphasis",
+  "website": "https://www.mphasis.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://careers.mphasis.com/home.html",
+   "https://careers.mphasis.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "MW Consulting",
+  "website": "https://mwconsulting.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Neontri",
+  "website": "https://neontri.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://neontri.com/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "neoteric",
+  "website": "https://www.neoteric.eu",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Netguru",
+  "website": "http://netguru.com",
+  "source": "justjoin",
+  "careersUrls": [
+   "http://netguru.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "workable",
+    "url": "https://apply.workable.com/netguru/"
+   }
+  ]
+ },
+ {
+  "name": "NETIA S.A.",
+  "website": "https://www.grupapolsatplus.pl",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://www.grupapolsatplus.pl/pl/praca",
+   "https://www.grupapolsatplus.pl/pl/praca/dlaczego-warto",
+   "https://www.grupapolsatplus.pl/pl/praca/co-jest-dla-nas-wazne",
+   "https://www.grupapolsatplus.pl/pl/praca/jak-przebiega-rekrutacja",
+   "https://www.grupapolsatplus.pl/pl/praca/co-oferujemy-studentom"
+  ],
+  "ats": []
+ },
+ {
+  "name": "NETIA S.A.",
+  "website": "https://netia.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "NetiaNext",
+  "website": "https://www.netia.pl/pl",
+  "source": "justjoin",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "neurosys",
+  "website": "https://www.neurosys.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://neurosys.com/career",
+   "https://www.neurosys.com/career"
+  ],
+  "ats": []
+ },
+ {
+  "name": "nexocode",
+  "website": "https://www.nexocode.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.nexocode.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Next Technology Professionals",
+  "website": "https://nexttechnology.io/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://nexttechnology.io/join-us/",
+   "https://nexttechnology.io/job-offers/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://nexttechnology.traffit.com/public/an/20bdf9fa4187e530ad633b20ae4c57e876726e2b79413d3d?source=career_page"
+   }
+  ]
+ },
+ {
+  "name": "Nice To Fit You",
+  "website": "https://nicetofityou.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "nokia",
+  "website": "https://www.nokia.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.nokia.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Nortal",
+  "website": "https://nortal.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://careers.nortal.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "ocado",
+  "website": "https://www.ocado.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.ocado.com/kariera",
+   "https://www.ocado.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "OChK",
+  "website": "https://ochk.cloud/pl/kariera",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://ochk.cloud/pl/wspolpraca-z-ochk",
+   "https://ochk.cloud/pl/wspolpraca-z-ochk/software-house-program",
+   "https://ochk.cloud/pl/wspolpraca-z-ochk/solution-hub",
+   "https://ochk.cloud/pl/kariera/senior-presales-engineer",
+   "https://ochk.cloud/pl/kariera/presales-engineer"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://system.erecruiter.pl/FormTemplates/RecruitmentForm.aspx?WebID=11f2f28e5a5b4f71a8270ac8ccc19c4b"
+   }
+  ]
+ },
+ {
+  "name": "One Bayt Sp. z o. o.",
+  "website": "https://onebayt.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://onebayt.com/career/",
+   "https://onebayt.com/kariera/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Open Loyalty",
+  "website": "https://www.openloyalty.io/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.openloyalty.io/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://openloyalty.traffit.com/public/form/a/104e686cd8f7fa249dac01485f7b616f6a4f513d"
+   }
+  ]
+ },
+ {
+  "name": "opera",
+  "website": "https://www.opera.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://jobs.opera.com/"
+  ],
+  "ats": [
+   {
+    "vendor": "teamtailor",
+    "url": "https://www.teamtailor.com/?utm_campaign=poweredby&amp;utm_content=jobs.opera.com&amp;utm_medium=referral&amp;utm_source=career-site"
+   }
+  ]
+ },
+ {
+  "name": "Optiveum",
+  "website": "https://optiveum.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://career.optiveum.com/"
+  ],
+  "ats": [
+   {
+    "vendor": "teamtailor",
+    "url": "https://www.teamtailor.com/?utm_campaign=poweredby&amp;utm_content=career.optiveum.com&amp;utm_medium=referral&amp;utm_source=career-site"
+   }
+  ]
+ },
+ {
+  "name": "Oscilar",
+  "website": "https://oscilar.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://oscilar.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "ashby",
+    "url": "https://jobs.ashbyhq.com/oscilar"
+   }
+  ]
+ },
+ {
+  "name": "parp",
+  "website": "https://www.parp.gov.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.parp.gov.pl/kariera",
+   "https://www.parp.gov.pl/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Pirxey",
+  "website": "https://www.pirxey.com/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "piwik",
+  "website": "https://www.piwik.pro",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.piwik.pro/careers/"
+  ],
+  "ats": [
+   {
+    "vendor": "bamboohr",
+    "url": "https://cookieinformation.bamboohr.com/js/embed.js"
+   }
+  ]
+ },
+ {
+  "name": "port",
+  "website": "https://www.port.lukasiewicz.gov.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://port.lukasiewicz.gov.pl/kariera/",
+   "https://port.lukasiewicz.gov.pl/kariera/port-jako-pracodawca/",
+   "https://port.lukasiewicz.gov.pl/kariera/oferty-pracy/",
+   "https://port.lukasiewicz.gov.pl/kariera/staze-i-praktyki/",
+   "https://port.lukasiewicz.gov.pl/kariera/proces-rekrutacji/"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://form.erecruiter.pl/form/10ff66317a0f49f89b17c2e87e8cf0e8"
+   }
+  ]
+ },
+ {
+  "name": "pragmaticcoders",
+  "website": "https://www.pragmaticcoders.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://kariera.pragmaticcoders.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "predica",
+  "website": "https://www.predica.pl",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "proexe",
+  "website": "https://www.proexe.co",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": [
+   {
+    "vendor": "breezy",
+    "url": "https://proexe-eu.breezy.hr/"
+   }
+  ]
+ },
+ {
+  "name": "Publink",
+  "website": "https://careers.publink.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://careers.publink.com/kariera",
+   "https://careers.publink.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "recruitee",
+    "url": "https://recruitee.com/"
+   }
+  ]
+ },
+ {
+  "name": "qiagen",
+  "website": "https://www.qiagen.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.qiagen.com/pl/careers",
+   "https://www.qiagen.com/careers?intcmp=home_comms_1"
+  ],
+  "ats": [
+   {
+    "vendor": "workday",
+    "url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN"
+   }
+  ]
+ },
+ {
+  "name": "Red Global",
+  "website": "https://redglobal.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://redglobal.com/jobs",
+   "https://redglobal.com/jobs/search?role=H021HnPu",
+   "https://redglobal.com/jobs/job/technical-project-manager/UE46K4Hg",
+   "https://redglobal.com/jobs/job/apply/UE46K4Hg",
+   "https://redglobal.com/jobs/job/sap-abap-fiori/sleg9IEA"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Redge Technologies",
+  "website": "https://redge.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://redge.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Relativity",
+  "website": "https://www.relativity.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://www.relativity.com/company/careers/",
+   "https://www.relativity.com/company/careers/internships/",
+   "https://www.relativity.com/company/careers/interview-process/",
+   "https://careers.relativity.com/profile/join/"
+  ],
+  "ats": [
+   {
+    "vendor": "workday",
+    "url": "https://kcura.wd1.myworkdayjobs.com/External_Career_Site"
+   }
+  ]
+ },
+ {
+  "name": "RemoDevs",
+  "website": "https://remodevs.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://remodevs.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "revolve",
+  "website": "https://www.revolve.healthcare",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.revolve.healthcare/career"
+  ],
+  "ats": [
+   {
+    "vendor": "recruitify",
+    "url": "https://revolvepro.recruitify.ai/job/18810e7c-7cea-401c-b309-b92827bd6e02?sourceId=627"
+   }
+  ]
+ },
+ {
+  "name": "Rublon",
+  "website": "https://rublon.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://rublon.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "saleor",
+  "website": "https://www.saleor.io",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Scanway",
+  "website": "https://scanway.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://scanway.pl/kariera/",
+   "https://scanway.pl/scanway-dolacza-do-miedzynarodowej-federacji-astronautycznej-iaf/"
+  ],
+  "ats": [
+   {
+    "vendor": "peopleforce",
+    "url": "https://scanway.peopleforce.io/careers/v/252725-purchasing-warehouse-specialist-specjalistaspecjalistka-ds-zakupw-i-gospodarki-magazynowej?source_id=50826"
+   }
+  ]
+ },
+ {
+  "name": "selleo",
+  "website": "https://www.selleo.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://career.selleo.com/",
+   "https://www.selleo.com/portfolio/online-learning-platform"
+  ],
+  "ats": []
+ },
+ {
+  "name": "siemens",
+  "website": "https://www.siemens.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.siemens.com/en-us/company/jobs/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Simplicity Sp. z o.o.",
+  "website": "https://simplicity.pl",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "SmartLunch",
+  "website": "https://smartlunch.com/en/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "softwarehut",
+  "website": "https://www.softwarehut.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.softwarehut.com/career"
+  ],
+  "ats": []
+ },
+ {
+  "name": "softwarestudio",
+  "website": "https://www.softwarestudio.com.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.softwarestudio.com.pl/o-firmie/praca/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Spyrosoft",
+  "website": "https://spyro-soft.com/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://spyro-soft.com/career"
+  ],
+  "ats": []
+ },
+ {
+  "name": "SQUAD",
+  "website": "https://squad.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Strix",
+  "website": "https://strix.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://strix.com/career.html"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Struct4",
+  "website": "https://struct4.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://struct4.com/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "stxnext",
+  "website": "https://www.stxnext.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://career.stxnext.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Surveily",
+  "website": "https://surveily.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://surveily.com/career"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Svitla Systems",
+  "website": "https://svitla.com:443/",
+  "source": "guess",
+  "careersUrls": [
+   "https://svitla.com/career/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Synerise",
+  "website": "https://www.synerise.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.synerise.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "synopsys",
+  "website": "https://www.synopsys.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://careers.synopsys.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "TaxCalc | Engager",
+  "website": "https://engager.app",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://engager.app/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Team Connect",
+  "website": "https://www.teamconnect.pl/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.teamconnect.pl/kariera"
+  ],
+  "ats": []
+ },
+ {
+  "name": "techland",
+  "website": "https://www.techland.net",
+  "source": "seed",
+  "careersUrls": [
+   "https://techland.net/company/careers",
+   "https://www.techland.net/company/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "TechTree",
+  "website": "https://techtree.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Tenarai",
+  "website": "https://www.tenarai.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://www.tenarai.com/build-whats-next?hsLang=en"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Text",
+  "website": "https://www.text.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.text.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "thaumatec",
+  "website": "https://www.thaumatec.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.thaumatec.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "thecodest",
+  "website": "https://www.thecodest.co",
+  "source": "seed",
+  "careersUrls": [
+   "https://thecodest.co/en/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "tooploox",
+  "website": "https://www.tooploox.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://tooploox.com/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "teamtailor",
+    "url": "https://tooploox.teamtailor.com/connect"
+   }
+  ]
+ },
+ {
+  "name": "Trans.eu Group SA",
+  "website": "https://transeu.com",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Transition Technologies PSC",
+  "website": "https://ttpsc.com/pl/",
+  "source": "nofluffjobs",
+  "careersUrls": [
+   "https://kariera.ttpsc.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "ubs",
+  "website": "https://www.ubs.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.ubs.com/global/en/careers.html",
+   "https://www.ubs.com/global/en/careers/about-us.html",
+   "https://www.ubs.com/global/en/careers/professional-careers.html",
+   "https://www.ubs.com/global/en/careers/early-careers.html",
+   "https://www.ubs.com/global/en/careers/apprenticeships.html"
+  ],
+  "ats": []
+ },
+ {
+  "name": "unity-group",
+  "website": "https://www.unity-group.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.unity-group.com/kariera",
+   "https://www.unity-group.com/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "UNIVIO",
+  "website": "https://www.univio.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.univio.com/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "peopleforce",
+    "url": "https://univio.peopleforce.io/careers/v/240394-rekrutacja-oglna/a/new?source_id=44298"
+   }
+  ]
+ },
+ {
+  "name": "Upside",
+  "website": "https://www.upside.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.upside.com/about/careers"
+  ],
+  "ats": [
+   {
+    "vendor": "ashby",
+    "url": "https://jobs.ashbyhq.com/upside/embed"
+   }
+  ]
+ },
+ {
+  "name": "Upvanta sp. z o.o.",
+  "website": "https://upvanta.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://upvanta.com/careers/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "VALORA OUTCOMES  SP. Z O.O.",
+  "website": "https://valoraoutcomes.pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://valoraoutcomes.pl/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "Veeva Systems",
+  "website": "https://www.veeva.com/",
+  "source": "guess",
+  "careersUrls": [
+   "https://careers.veeva.com/",
+   "https://careers.veeva.com/engineering/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "VirtusLab",
+  "website": "http://virtuslab.com/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://careers.virtuslab.com/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "visuality",
+  "website": "https://www.visuality.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.visuality.pl/career/ruby-developer",
+   "https://www.visuality.pl/career/senior-ruby-developer"
+  ],
+  "ats": []
+ },
+ {
+  "name": "volvocars",
+  "website": "https://www.volvocars.com",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.volvocars.com/intl/v/careers/highlights/"
+  ],
+  "ats": []
+ },
+ {
+  "name": "vstorm",
+  "website": "https://www.vstorm.co",
+  "source": "seed",
+  "careersUrls": [
+   "https://vstorm.co/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://vstorm.traffit.com/public/an/generateJs/"
+   }
+  ]
+ },
+ {
+  "name": "VSTORM",
+  "website": "https://www.vstorm.pl/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "wasko",
+  "website": "https://www.wasko.pl",
+  "source": "seed",
+  "careersUrls": [
+   "https://www.wasko.pl/kariera/"
+  ],
+  "ats": [
+   {
+    "vendor": "erecruiter",
+    "url": "https://skk.erecruiter.pl/Code.ashx?cfg=4fb5970042de4ddbac15fcc5518bae46"
+   }
+  ]
+ },
+ {
+  "name": "Westcode",
+  "website": "https://www.westcode.io/",
+  "source": "guess",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "whirlpool",
+  "website": "https://www.whirlpool.pl",
+  "source": "seed",
+  "careersUrls": [],
+  "ats": []
+ },
+ {
+  "name": "Wyższa Szkoła Kształcenia Zawodowego",
+  "website": "https://studia-online.pl/",
+  "source": "justjoin",
+  "careersUrls": [
+   "https://studia-online.pl/black-week",
+   "https://studia-online.pl/kariera"
+  ],
+  "ats": []
+ },
+ {
+  "name": "xBerry",
+  "website": "https://xberry.io",
+  "source": "guess",
+  "careersUrls": [
+   "https://xberry.io/kariera",
+   "https://xberry.io/careers"
+  ],
+  "ats": []
+ },
+ {
+  "name": "XTB",
+  "website": "https://www.xtb.com/pl",
+  "source": "guess",
+  "careersUrls": [
+   "https://www.xtb.com/careers",
+   "https://www.xtb.com/careers/blog"
+  ],
+  "ats": []
+ },
+ {
+  "name": "YourITeams",
+  "website": "https://youriteams.com",
+  "source": "guess",
+  "careersUrls": [
+   "https://youriteams.com/kariera/",
+   "https://youriteams.com/case-studies/backend-mikroserwisowy-aplikacja-medyczna/",
+   "https://youriteams.com/en/career/"
+  ],
+  "ats": [
+   {
+    "vendor": "traffit",
+    "url": "https://youriteams.traffit.com/"
+   }
+  ]
+ }
+]

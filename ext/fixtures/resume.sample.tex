@@ -1,0 +1,67 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{tabularx,hyperref}
+\newcommand{\project}[3]{
+    \begin{tabularx}{\textwidth}{@{}X r@{}}
+        \textbf{#1} {\small | #2} & \href{#3}{GitHub}
+    \end{tabularx}
+}
+\begin{document}
+
+%----------PROFILE----------
+\section{Profile}
+Developer with experience in
+\textbf{APIs}.
+% \textbf{Hidden availability note.}
+
+%----------EXPERIENCE----------
+\section{Experience}
+\begin{itemize}
+    \item Built \textbf{chatbots}.
+    \item Wrote tests.
+\end{itemize}
+
+%----------SKILLS----------
+\section{Technical Skills}
+\textbf{Programming:}
+Python, SQL\\
+\textbf{Tools:}
+Git, Docker
+
+%----------PROJECTS----------
+\section{Selected Projects}
+
+\project
+    {Alpha}
+    {Python}
+    {https://example.com/alpha}
+\begin{itemize}
+    \item Alpha bullet.
+\end{itemize}
+
+% \project
+%     {Commented}
+%     {None}
+%     {https://example.com/none}
+
+\vspace{2pt}
+\project
+    {Beta --- Study}
+    {Lua}
+    {https://example.com/beta}
+\begin{itemize}
+    \item Beta bullet.
+\end{itemize}
+
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{@{}X@{}}
+    \textbf{Gamma Study}
+    {\small | MNE}
+\end{tabularx}
+\begin{itemize}
+    \item Gamma bullet.
+\end{itemize}
+
+%----------LANGUAGES----------
+\section{Languages}
+English
+\end{document}

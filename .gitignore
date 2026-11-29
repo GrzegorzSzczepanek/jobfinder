@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# career-ops (osobny checkout z danymi osobowymi)
+/career-ops/
+
+# Candidate data — never commit personal files
+/documents/
+resume.tex
+*.pdf
+data/pdf-index.tsv
+*.eml

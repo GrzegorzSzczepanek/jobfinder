@@ -1,0 +1,52 @@
+[
+ {
+  "id": 251738,
+  "title": "Project Manager - Data Science - 11/2026",
+  "department": null,
+  "division": null,
+  "work_type": null,
+  "location": null,
+  "vacancy_url": "https://univio.peopleforce.io/careers/v/251738-project-manager-data-science-112026?source=dou",
+  "apply_url": "https://univio.peopleforce.io/careers/v/251738-project-manager-data-science-112026/a/new?source=dou",
+  "created_at": 1794485727000
+ },
+ {
+  "id": 251114,
+  "title": "Senior Fullstack Developer - 11/2026",
+  "department": null,
+  "division": null,
+  "work_type": null,
+  "location": null,
+  "vacancy_url": "https://univio.peopleforce.io/careers/v/251114-senior-fullstack-developer-112026?source=dou",
+  "apply_url": "https://univio.peopleforce.io/careers/v/251114-senior-fullstack-developer-112026/a/new?source=dou",
+  "created_at": 1794307254000
+ },
+ {
+  "id": 232904,
+  "title": "Technik procesu f/m",
+  "department": {
+   "id": 151897,
+   "name": "AIT [dział]"
+  },
+  "division": null,
+  "work_type": null,
+  "location": null,
+  "vacancy_url": "https://scanway.peopleforce.io/careers/v/232904-technik-procesu-fm?source=dou",
+  "apply_url": "https://scanway.peopleforce.io/careers/v/232904-technik-procesu-fm/a/new?source=dou",
+  "created_at": 1787295577000
+ },
+ {
+  "id": 201324,
+  "title": "KONSTRUKTOR f/m",
+  "department": {
+   "id": 150518,
+   "name": "Hardware"
+  },
+  "division": null,
+  "work_type": null,
+  "location": null,
+  "vacancy_url": "https://scanway.peopleforce.io/careers/v/201324-konstruktor-fm?source=dou",
+  "apply_url": "https://scanway.peopleforce.io/careers/v/201324-konstruktor-fm/a/new?source=dou",
+  "created_at": 1776244897000
+ }
+]
